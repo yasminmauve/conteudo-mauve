@@ -18,6 +18,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mrow::-webkit-scrollbar{display:none}
 .mbtn{flex:0 0 auto;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:#262626;display:flex;align-items:center;gap:4px}
 .mbtn.on{background:#000;color:#fff}
+.allrow{padding:8px 12px 0}
+.allbtn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#262626}
+.allbtn.on{background:#000;color:#fff;border-color:#000}
 .mbtn.lock{color:#a8a8a8}
 .mbtn svg{width:11px;height:11px}
 /* header */
@@ -117,8 +120,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <body>
 <div class="app">
   <div class="months">
-    <div class="yr">TOQUE NO MÊS PARA VER O PERFIL NO FIM DELE</div>
+    <div class="yr">TOQUE NO MÊS PARA VER A LINHA EDITORIAL DELE</div>
     <div class="mrow" id="months"></div>
+    <div class="allrow"><button class="allbtn" id="allbtn">Ver todos os meses juntos</button></div>
   </div>
   <div class="top">vipcarepetshop</div>
   <div class="prof">
@@ -204,7 +208,7 @@ const pubTxt = p => `Publicação: ${WD[pd(p.d).getDay()]}, ${dd(p.d)} às ${p.t
 const isCar = p => p.s.length > 1 || /carrossel/i.test(p.f);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-let month = LAST_SENT, tab = "posts";
+let month = LAST_SENT, tab = "posts", all = false;
 const mk = s => { const x = pd(s); return x.getFullYear()*100 + x.getMonth()+1; };
 const mlist = () => { const o=[]; for (let k=FIRST; k<=LAST_SHOWN; k = (k%100===12) ? (Math.floor(k/100)+1)*100+1 : k+1) o.push(k); return o; };
 const mname = k => MONTHS[k%100-1] + "/" + String(Math.floor(k/100)).slice(2);
@@ -220,9 +224,10 @@ function renderMonths(){
   }).join("");
   const on = $("months").querySelector(".on"); if (on){ const r=$("months"); r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth)/2; }
 }
-function visiblePosts(){ return POSTS.filter(p => mk(p.d) <= month).sort((a,b) => pd(b.d) - pd(a.d)); }
+function visiblePosts(){ return POSTS.filter(p => all ? mk(p.d) <= month : mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
 function render(){
   renderMonths();
+  { const b = $("allbtn"); b.classList.toggle("on", all); b.textContent = all ? "Ver só este mês" : "Ver todos os meses juntos"; }
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
   const feed = $("feed");
   if (month > LAST_SENT){
@@ -231,7 +236,7 @@ function render(){
     return;
   }
   const vp = visiblePosts();
-  const pub = PUBLISHED.filter(p => mk(p.d) <= month);
+  const pub = PUBLISHED.filter(p => all ? mk(p.d) <= month : mk(p.d) === month);
   $("nposts").textContent = "1.400";
   const st = STORIES.filter(s => mk(s.d) === month);
   $("hl").innerHTML = st.map(s => `<button class="hli" data-st="${STORIES.indexOf(s)}"><div class="ring"><div style="${s.telas[0]&&s.telas[0].img?`background-image:url(${B(s.telas[0].img)})`:""}"></div></div>${dd(s.d)}</button>`).join("")
@@ -239,7 +244,7 @@ function render(){
   const list = tab === "reels" ? vp.filter(p => /reels/i.test(p.f)) : vp;
   const plist = tab === "reels" ? pub.filter(p => p.k === "reel") : pub;
   if (!list.length && !plist.length){
-    feed.innerHTML = `<div class="empty">${tab==="reels" ? "Nenhum reels até este mês." : "Este mês não tem conteúdos nesta grade."}</div>`;
+    feed.innerHTML = `<div class="empty">${tab==="reels" ? "Nenhum reels neste mês." : "Este mês não tem conteúdos nesta grade."}</div>`;
     return;
   }
   let html = '<div class="grid">';
@@ -313,7 +318,8 @@ document.addEventListener("keydown", e => {
   else if ($("sv").classList.contains("on")){ if (e.key==="ArrowRight") stNext(); if (e.key==="ArrowLeft") stPrev(); if (e.key==="Escape") closeStory(); }
 });
 document.addEventListener("click", e => {
-  const m = e.target.closest(".mbtn"); if (m){ month = +m.dataset.m; render(); return; }
+  const m = e.target.closest(".mbtn"); if (m){ month = +m.dataset.m; all = false; render(); return; }
+  if (e.target.closest("#allbtn")){ all = !all; render(); return; }
   const t = e.target.closest(".tab"); if (t){ tab = t.dataset.tab; render(); return; }
   const c = e.target.closest(".cell"); if (c){ if (c.dataset.pub !== undefined) openPub(+c.dataset.pub); else openPost(+c.dataset.p); return; }
   const h = e.target.closest(".hli[data-st]"); if (h){ openStory(+h.dataset.st); }
