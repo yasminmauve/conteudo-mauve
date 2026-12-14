@@ -19,9 +19,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mbtn{flex:0 0 auto;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:#262626;display:flex;align-items:center;gap:4px}
 .mbtn.on{background:#000;color:#fff}
 .mbtn.lock{color:#a8a8a8}
-.allbar{padding:10px 12px 2px;background:#fff}
-.allbtn{width:100%;font-size:13px;font-weight:600;padding:9px 12px;border-radius:8px;background:var(--soft);color:#262626;border:1px solid transparent}
-.allbtn.on{background:#000;color:#fff}
+.allrow{padding:8px 12px 0}
+.allbtn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#262626}
+.allbtn.on{background:#000;color:#fff;border-color:#000}
 .mbtn svg{width:11px;height:11px}
 /* header */
 .top{display:flex;align-items:center;justify-content:center;height:44px;font-weight:700;font-size:16px;gap:4px}
@@ -119,8 +119,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <body>
 <div class="app">
   <div class="months">
-    <div class="yr">TOQUE NO MÊS PARA VER SÓ OS POSTS DELE</div>
+    <div class="yr">TOQUE NO MÊS PARA VER A LINHA EDITORIAL DELE</div>
     <div class="mrow" id="months"></div>
+    <div class="allrow"><button class="allbtn" id="allbtn">Ver todos os meses juntos</button></div>
   </div>
   <div class="top">vipcarepetshop</div>
   <div class="prof">
@@ -140,7 +141,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button class="tab on" data-tab="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
     <button class="tab" data-tab="reels" aria-label="Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></button>
   </div>
-  <div class="allbar"><button class="allbtn" id="allbtn"></button></div>
   <div id="feed"></div>
   <div class="foot">Prévia do planejamento. As artes e legendas podem receber ajustes antes da publicação.</div>
 </div>
@@ -215,26 +215,26 @@ const ILOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function renderMonths(){
   $("months").innerHTML = mlist().map(n => {
     const lock = n > LAST_SENT;
-    const sel = !all && n===month;
-    return `<button class="mbtn${sel?" on":""}${lock?" lock":""}" data-m="${n}">${lock?ILOCK:""}${mname(n)}</button>`;
+    
+    return `<button class="mbtn${n===month?" on":""}${lock?" lock":""}" data-m="${n}">${lock?ILOCK:""}${mname(n)}</button>`;
   }).join("");
   const on = $("months").querySelector(".on"); if (on){ const r=$("months"); r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth)/2; }
 }
-function visiblePosts(){ return POSTS.filter(p => all ? mk(p.d) <= LAST_SENT : mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
+function visiblePosts(){ return POSTS.filter(p => all ? mk(p.d) <= month : mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
 function render(){
   renderMonths();
-  const ab = $("allbtn"); ab.textContent = all ? "Ver só o mês selecionado" : "Ver todos os meses juntos"; ab.classList.toggle("on", all);
+  { const b = $("allbtn"); b.classList.toggle("on", all); b.textContent = all ? "Ver só este mês" : "Ver todos os meses juntos"; }
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
   const feed = $("feed");
-  if (!all && month > LAST_SENT){
+  if (month > LAST_SENT){
     $("nposts").textContent = "—"; $("hl").innerHTML = "";
     feed.innerHTML = `<div class="empty">${ILOCK}<div><b>${mname(month)} ainda não liberado</b></div><div>O planejamento deste mês é enviado no dia 20 do mês anterior.</div></div>`;
     return;
   }
   const vp = visiblePosts();
-  const pub = PUBLISHED.filter(p => all ? mk(p.d) <= LAST_SENT : mk(p.d) === month);
+  const pub = PUBLISHED.filter(p => all ? mk(p.d) <= month : mk(p.d) === month);
   $("nposts").textContent = "—";
-  const st = STORIES.filter(s => all ? mk(s.d) <= LAST_SENT : mk(s.d) === month);
+  const st = STORIES.filter(s => all ? mk(s.d) <= month : mk(s.d) === month);
   $("hl").innerHTML = st.map(s => `<button class="hli" data-st="${STORIES.indexOf(s)}"><div class="ring"><div style="${s.telas[0]&&s.telas[0].img?`background-image:url(${B(s.telas[0].img)})`:""}"></div></div>${dd(s.d)}</button>`).join("")
     + HIGHLIGHTS.map(([n,img]) => `<div class="hli fix"><div class="ring"><div style="background-image:url(${B(img)})"></div></div>${n}</div>`).join("");
   const list = tab === "reels" ? vp.filter(p => /reels/i.test(p.f)) : vp;
