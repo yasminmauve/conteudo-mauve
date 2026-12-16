@@ -16,6 +16,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .months .yr{font-size:11px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:.08em;margin-bottom:6px}
 .mrow{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
 .mrow::-webkit-scrollbar{display:none}
+.allrow{padding:8px 12px 0}
+.allbtn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#262626;cursor:pointer}
+.allbtn.on{background:#000;color:#fff;border-color:#000}
 .mbtn{flex:0 0 auto;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:var(--ink);display:flex;align-items:center;gap:4px}
 .mbtn.on{background:#000;color:#fff}
 .mbtn.lock{color:#a8a8a8}
@@ -86,6 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="months">
     <div class="yr">TOQUE NO MÊS PARA VER O PERFIL DELE</div>
     <div class="mrow" id="months"></div>
+    <div class="allrow"><button class="allbtn" id="allbtn">Ver todos os meses juntos</button></div>
   </div>
   <div class="top">duopartsoficial</div>
   <div class="prof">
@@ -146,7 +150,7 @@ const dd=s=>{const x=pd(s);return String(x.getDate()).padStart(2,"0")+"/"+String
 const pubTxt=p=>`Publicação: ${WD[pd(p.d).getDay()]}, ${dd(p.d)} às ${p.t}`;
 const isCar=p=>p.s.length>1||/carrossel/i.test(p.f);
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let month=LAST_SENT,tab="posts";
+let month=LAST_SENT,tab="posts",all=false;
 const mk=s=>{const x=pd(s);return x.getFullYear()*100+x.getMonth()+1};
 const mlist=()=>{const o=[];for(let k=FIRST;k<=LAST_SHOWN;k=(k%100===12)?(Math.floor(k/100)+1)*100+1:k+1)o.push(k);return o};
 const mname=k=>MONTHS[k%100-1]+"/"+String(Math.floor(k/100)).slice(2);
@@ -159,10 +163,11 @@ function renderMonths(){
 }
 function render(){
   renderMonths();
+  {const b=$("allbtn");b.classList.toggle("on",all);b.textContent=all?"Ver só este mês":"Ver todos os meses juntos"}
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===tab));
   const feed=$("feed");
   if(month>LAST_SENT){feed.innerHTML=`<div class="empty">${ILOCK}<div><b>${mname(month)} ainda não liberado</b></div><div>O planejamento deste mês é enviado no dia 20 do mês anterior.</div></div>`;return}
-  const vp=POSTS.filter(p=>mk(p.d)===month).sort((a,b)=>pd(b.d)-pd(a.d));
+  const vp=POSTS.filter(p=>all?mk(p.d)<=month:mk(p.d)===month).sort((a,b)=>pd(b.d)-pd(a.d));
   const list=tab==="reels"?vp.filter(p=>/reels/i.test(p.f)):vp;
   if(!list.length){feed.innerHTML=`<div class="empty">${tab==="reels"?"Nenhum reels neste mês.":"Este mês não tem conteúdos nesta grade."}</div>`;return}
   feed.innerHTML='<div class="grid">'+list.map(p=>{
@@ -196,7 +201,8 @@ $("close").onclick=closePost;
 $("ov").addEventListener("click",e=>{if(e.target===$("ov"))closePost()});
 document.addEventListener("keydown",e=>{if(!$("ov").classList.contains("on"))return;if(e.key==="ArrowRight")go(idx+1);if(e.key==="ArrowLeft")go(idx-1);if(e.key==="Escape")closePost()});
 document.addEventListener("click",e=>{
-  const m=e.target.closest(".mbtn");if(m){month=+m.dataset.m;render();return}
+  const m=e.target.closest(".mbtn");if(m){month=+m.dataset.m;all=false;render();return}
+  if(e.target.closest("#allbtn")){all=!all;render();return}
   const t=e.target.closest(".tab");if(t){tab=t.dataset.tab;render();return}
   const c=e.target.closest(".cell");if(c)openPost(+c.dataset.p);
 });
