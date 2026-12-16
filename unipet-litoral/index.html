@@ -122,6 +122,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sv-box:before{content:'';position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:2;pointer-events:none}
 .int small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#d62976;margin-bottom:2px}
 .int .when{display:block;color:var(--sub);font-size:11px;margin-top:4px}
+.months .yr{display:none}
 </style>
 </head>
 <body>
@@ -173,7 +174,7 @@ const years=[+startKey.slice(0,4)];
 {let ly=+lastSent.slice(0,4)+1; for(let y=years[0]+1;y<=ly;y++)years.push(y);}
 function state(k){ if(k<startKey) return 'before'; if(D.months[k]) return 'sent'; return 'future'; }
 function store(k){try{localStorage.setItem('grade-unipet-mes',k)}catch(e){}}
-try{const s=localStorage.getItem('grade-unipet-mes'); if(s&&D.months[s]){selKey=s;year=+s.slice(0,4)}}catch(e){}
+
 
 document.getElementById('hd').textContent=D.profile.handle;
 document.getElementById('nm').textContent=D.profile.name;
@@ -185,12 +186,13 @@ function renderChips(){
   document.getElementById('yPrev').disabled=year<=years[0];
   document.getElementById('yNext').disabled=year>=years[years.length-1];
   const c=document.getElementById('chips'); c.innerHTML='';
-  for(let m=0;m<12;m++){
-    const k=key(year,m), st=state(k);
+  for(let i=0;i<13;i++){
+    const y=i===0?2026:2027, m=i===0?11:i-1;
+    const k=key(y,m), st=state(k);
     const b=document.createElement('button');
     b.className='chip'+(k===selKey?' on':'')+(st==='future'?' lock':'')+(st==='before'?' off':'');
-    b.innerHTML=(st==='future'?ICO.lock:'')+MN[m];
-    b.onclick=()=>{selKey=k;store(k);render();};
+    b.innerHTML=(st==='future'?ICO.lock:'')+MN[m]+'/'+String(y).slice(2);
+    b.onclick=()=>{selKey=k;year=y;render();};
     c.appendChild(b);
   }
   const on=c.querySelector('.on'); if(on) c.scrollLeft=Math.max(0,on.offsetLeft-c.clientWidth/2+on.offsetWidth/2); else c.scrollLeft=0;
@@ -200,7 +202,7 @@ document.getElementById('yNext').onclick=()=>{year++;renderChips();};
 
 function feedUpTo(k){
   const out=[];
-  sentKeys.filter(s=>s<=k).forEach(s=>D.months[s].feed.forEach(p=>out.push(Object.assign({mk:s},p))));
+  sentKeys.filter(s=>s===k).forEach(s=>D.months[s].feed.forEach(p=>out.push(Object.assign({mk:s},p))));
   out.sort((a,b)=>(b.mk+b.date.slice(0,2)).localeCompare(a.mk+a.date.slice(0,2)) || b.n.localeCompare(a.n));
   return out;
 }
@@ -241,7 +243,6 @@ function renderBody(){
   const g=document.createElement('div'); g.className='grid';
   let cur=null;
   list.forEach(p=>{
-    if(p.mk!==cur && sentKeys.filter(s=>s<=selKey).length>1){cur=p.mk; const s=document.createElement('div'); s.className='sep'; s.textContent=MNL[+p.mk.slice(5)-1]+' '+p.mk.slice(0,4); g.appendChild(s);}
     const c=document.createElement('div'); c.className='cell'; c.innerHTML=cellHTML(p);
     c.onclick=()=>openPost(p); g.appendChild(c);
   });

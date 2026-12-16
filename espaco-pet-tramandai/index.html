@@ -122,6 +122,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lockmsg .big{width:62px;height:62px;border:2px solid #262626;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
 .lockmsg h3{font-size:18px;margin-bottom:6px}
 .lockmsg p{color:#737373}
+.yearbar{display:none}
+.mrow{padding-top:10px}
 </style>
 </head>
 <body>
@@ -189,18 +191,19 @@ function renderMonths(){
   document.getElementById('yPrev').disabled=selY<=YEARS[0];
   document.getElementById('yNext').disabled=selY>=YEARS[YEARS.length-1];
   const row=document.getElementById('mrow');row.innerHTML='';
-  for(let m=0;m<12;m++){
+  for(let i=0;i<13;i++){
+    const y=i===0?2026:2027, m=i===0?11:i-1;
     const b=document.createElement('button');
-    const rel=isReleased(selY,m), has=!!DATA.months[key(selY,m)];
-    b.className='mchip'+(m===selM?' on':'')+(!rel?' locked':(!has?' nodata':''));
-    b.innerHTML=(!rel?LOCK:'')+MN[m]+'/'+String(selY).slice(2);
-    b.onclick=()=>{selM=m;go();};
+    const rel=isReleased(y,m), has=!!DATA.months[key(y,m)];
+    b.className='mchip'+(m===selM&&y===selY?' on':'')+(!rel?' locked':(!has?' nodata':''));
+    b.innerHTML=(!rel?LOCK:'')+MN[m]+'/'+String(y).slice(2);
+    b.onclick=()=>{selY=y;selM=m;go();};
     row.appendChild(b);
   }
   const on=row.querySelector('.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
 }
 function postsUpTo(y,m){ // all months <= selected, newest first, grouped
-  const k=key(y,m); return dataKeys.filter(x=>x<=k).sort().reverse();
+  const k=key(y,m); return dataKeys.filter(x=>x===k);
 }
 function renderHighlights(){
   const hl=document.getElementById('hl');hl.innerHTML='';
@@ -233,7 +236,7 @@ function renderBody(){
     body.innerHTML='<div class="empty"><h3>Sem planejamento nesta prévia</h3><p>A prévia deste perfil começa em '+MFULL[+lastKey.slice(5)-1]+' de '+lastKey.slice(0,4)+'.</p></div>';return;
   }
   if(!items.length){
-    body.innerHTML='<div class="empty"><div class="big">'+'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>'+'</div><h3>Nenhum reels</h3><p>Não há reels planejados até este mês.</p></div>';return;
+    body.innerHTML='<div class="empty"><div class="big">'+'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>'+'</div><h3>Nenhum reels</h3><p>Não há reels planejados neste mês.</p></div>';return;
   }
   const g=document.createElement('div');g.className='grid';
   let curK=null;

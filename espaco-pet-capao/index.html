@@ -110,6 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sv .tap.l{left:0}.sv .tap.r{right:0;width:60%}
 .sv .inter{position:absolute;left:12px;right:12px;bottom:16px;z-index:4;background:rgba(255,255,255,.94);color:#111;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.35;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .sv .inter b{display:block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#7a7a7a;margin-bottom:2px}
+.months-top{display:none}
 </style>
 </head>
 <body>
@@ -189,8 +190,8 @@ var minYear=+firstKey.slice(0,4), maxYear=+lastKey.slice(0,4)+1;
 function renderMonths(){
   $('yLbl').textContent=year; $('yPrev').disabled=year<=minYear; $('yNext').disabled=year>=maxYear;
   var h='';
-  for(var m=1;m<=12;m++){var k=mk(year,m),st=state(k);
-    h+='<button class="chip '+(k===sel?'on':st)+'" data-k="'+k+'">'+(st==='locked'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':'')+MN[m-1]+'</button>'}
+  for(var i=0;i<13;i++){var y=i?2027:2026,m=i||12,k=mk(y,m),st=state(k);
+    h+='<button class="chip '+(k===sel?'on':st)+'" data-k="'+k+'">'+(st==='locked'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':'')+MN[m-1]+'/'+String(y).slice(2)+'</button>'}
   $('chips').innerHTML=h;
   var on=document.querySelector('.chip.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
 }
@@ -198,7 +199,7 @@ $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');
 $('yPrev').onclick=function(){year--;renderMonths()};
 $('yNext').onclick=function(){year++;renderMonths()};
 
-function postsUpTo(k){var out=[];keys.forEach(function(mk2){if(mk2<=k)(DATA[mk2].posts||[]).forEach(function(p){out.push(p)})});
+function postsUpTo(k){var out=[];keys.forEach(function(mk2){if(mk2===k)(DATA[mk2].posts||[]).forEach(function(p){out.push(p)})});
   out.sort(function(a,b){return (b.date+b.time).localeCompare(a.date+a.time)});return out}
 
 var ICAR='<svg class="ic" viewBox="0 0 24 24" fill="#fff"><path d="M17 3H7.5A2.5 2.5 0 0 0 5 5.5V6h11.5A2.5 2.5 0 0 1 19 8.5V19h.5a2.5 2.5 0 0 0 2.5-2.5v-11A2.5 2.5 0 0 0 19.5 3z"/><rect x="2" y="8" width="15" height="14" rx="2.5"/></svg>';
