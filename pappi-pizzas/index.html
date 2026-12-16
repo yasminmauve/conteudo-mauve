@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <body>
 <div class="app">
   <div class="months">
-    <div class="yr">TOQUE NO MÊS PARA VER O PERFIL NO FIM DELE</div>
+    <div class="yr">TOQUE NO MÊS PARA VER OS POSTS DELE</div>
     <div class="mrow" id="months"></div>
   </div>
   <div class="top">pizzaspappi</div>
@@ -309,7 +309,7 @@ function renderMonths(){
   }).join("");
   const on = $("months").querySelector(".on"); if (on){ const r=$("months"); r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth)/2; }
 }
-function visiblePosts(){ return POSTS.filter(p => mk(p.d) <= month).sort((a,b) => pd(b.d) - pd(a.d)); }
+function visiblePosts(){ return POSTS.filter(p => mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
 function render(){
   renderMonths();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
