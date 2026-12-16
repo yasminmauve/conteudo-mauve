@@ -20,6 +20,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mbtn.on{background:#000;color:#fff}
 .mbtn.lock{color:#a8a8a8}
 .mbtn svg{width:11px;height:11px}
+.allrow{padding:8px 12px 0}
+.allbtn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#262626;cursor:pointer}
+.allbtn.on{background:#000;color:#fff;border-color:#000}
 /* header */
 .top{display:flex;align-items:center;justify-content:center;height:44px;font-weight:700;font-size:16px;gap:4px}
 .prof{display:flex;align-items:center;gap:22px;padding:6px 16px 0}
@@ -116,6 +119,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="months">
     <div class="yr">TOQUE NO MÊS PARA VER O PERFIL NO FIM DELE</div>
     <div class="mrow" id="months"></div>
+    <div class="allrow"><button class="allbtn" id="allbtn">Ver todos os meses juntos</button></div>
   </div>
   <div class="top">morinat_vet</div>
   <div class="prof">
@@ -200,7 +204,7 @@ const pubTxt = p => `Publicação: ${WD[pd(p.d).getDay()]}, ${dd(p.d)} às ${p.t
 const isCar = p => p.s.length > 1 || /carrossel/i.test(p.f);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-let month = LAST_SENT, tab = "posts";
+let month = LAST_SENT, tab = "posts", all = false;
 const mk = s => { const x = pd(s); return x.getFullYear()*100 + x.getMonth()+1; };
 const mlist = () => { const o=[]; for (let k=FIRST; k<=LAST_SHOWN; k = (k%100===12) ? (Math.floor(k/100)+1)*100+1 : k+1) o.push(k); return o; };
 const mname = k => MONTHS[k%100-1] + "/" + String(Math.floor(k/100)).slice(2);
@@ -210,13 +214,14 @@ const IREEL = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d=
 const ILOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
 
 function renderMonths(){
+  { const b = $("allbtn"); b.classList.toggle("on", all); b.textContent = all ? "Ver só este mês" : "Ver todos os meses juntos"; }
   $("months").innerHTML = mlist().map(n => {
     const lock = n > LAST_SENT;
     return `<button class="mbtn${n===month?" on":""}${lock?" lock":""}" data-m="${n}">${lock?ILOCK:""}${mname(n)}</button>`;
   }).join("");
   const on = $("months").querySelector(".on"); if (on){ const r=$("months"); r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth)/2; }
 }
-function visiblePosts(){ return POSTS.filter(p => mk(p.d) <= month).sort((a,b) => pd(b.d) - pd(a.d)); }
+function visiblePosts(){ return POSTS.filter(p => all ? mk(p.d) <= month : mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
 function render(){
   renderMonths();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
@@ -227,7 +232,7 @@ function render(){
     return;
   }
   const vp = visiblePosts();
-  const pub = PUBLISHED.filter(p => mk(p.d) <= month);
+  const pub = PUBLISHED.filter(p => all ? mk(p.d) <= month : mk(p.d) === month);
   $("nposts").textContent = "451";
   const st = STORIES.filter(s => mk(s.d) === month);
   $("hl").innerHTML = st.map(s => `<button class="hli" data-st="${STORIES.indexOf(s)}"><div class="ring"><div style="${s.telas[0]&&s.telas[0].img?`background-image:url(${B(s.telas[0].img)})`:""}"></div></div>${dd(s.d)}</button>`).join("")
@@ -309,7 +314,8 @@ document.addEventListener("keydown", e => {
   else if ($("sv").classList.contains("on")){ if (e.key==="ArrowRight") stNext(); if (e.key==="ArrowLeft") stPrev(); if (e.key==="Escape") closeStory(); }
 });
 document.addEventListener("click", e => {
-  const m = e.target.closest(".mbtn"); if (m){ month = +m.dataset.m; render(); return; }
+  const m = e.target.closest(".mbtn"); if (m){ month = +m.dataset.m; all = false; render(); return; }
+  if (e.target.closest("#allbtn")){ all = !all; render(); return; }
   const t = e.target.closest(".tab"); if (t){ tab = t.dataset.tab; render(); return; }
   const c = e.target.closest(".cell"); if (c){ if (c.dataset.pub !== undefined) openPub(+c.dataset.pub); else openPost(+c.dataset.p); return; }
   const h = e.target.closest(".hli[data-st]"); if (h){ openStory(+h.dataset.st); }
