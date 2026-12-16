@@ -24,6 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .top{display:flex;align-items:center;justify-content:center;height:44px;font-weight:700;font-size:16px;gap:4px}
 .prof{display:flex;align-items:center;gap:22px;padding:6px 16px 0}
 .avatar{width:86px;height:86px;border-radius:50%;flex:0 0 auto;padding:3px;background:var(--line)}
+.bio .lnk{color:#00376b}
 .allrow{padding:8px 12px 0}
 .allbtn{font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#262626}
 .allbtn.on{background:#000;color:#fff;border-color:#000}
@@ -127,13 +128,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="prof">
     <div class="avatar"><div class="in logo"></div></div>
     <div class="stats">
-      <div><b id="nposts">—</b><span>posts</span></div>
-      <div><b>—</b><span>seguidores</span></div>
-      <div><b>—</b><span>seguindo</span></div>
+      <div><b id="nposts">322</b><span>posts</span></div>
+      <div><b>2.176</b><span>seguidores</span></div>
+      <div><b>679</b><span>seguindo</span></div>
     </div>
   </div>
   <div class="bio">
-    <div class="nm">Autoelétrica Fernandes</div>
+    <div class="nm">Elétrica Automotiva em Uberlândia</div>
+    <div class="cat">Produto/serviço</div>
+    <div>🚗🚌 Especialistas em diagnóstico e solução elétrica automotiva linha leve e pesada<br>+ 30 anos no mercado<br>Uberlândia-MG</div>
+    <div class="lnk">🔗 linktr.ee/autoeletricafer… e 1 outro link</div>
   </div>
   <div class="actions"><div class="fol">Seguir</div><div>Mensagem</div><div>Contato</div></div>
   <div class="hl" id="hl"></div>
@@ -226,13 +230,13 @@ function render(){
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
   const feed = $("feed");
   if (month > LAST_SENT){
-    $("nposts").textContent = "—"; $("hl").innerHTML = "";
+    $("nposts").textContent = "322"; $("hl").innerHTML = "";
     feed.innerHTML = `<div class="empty">${ILOCK}<div><b>${mname(month)} ainda não liberado</b></div><div>O planejamento deste mês é enviado no dia 20 do mês anterior.</div></div>`;
     return;
   }
   const vp = visiblePosts();
   const pub = PUBLISHED.filter(p => all ? mk(p.d) <= month : mk(p.d) === month);
-  $("nposts").textContent = "—";
+  $("nposts").textContent = "322";
   const st = STORIES.filter(s => mk(s.d) === month);
   $("hl").innerHTML = st.map(s => `<button class="hli" data-st="${STORIES.indexOf(s)}"><div class="ring"><div style="${s.telas[0]&&s.telas[0].img?`background-image:url(${B(s.telas[0].img)})`:""}"></div></div>${dd(s.d)}</button>`).join("")
     + HIGHLIGHTS.map(([n,img]) => `<div class="hli fix"><div class="ring"><div style="background-image:url(${B(img)})"></div></div>${n}</div>`).join("");
