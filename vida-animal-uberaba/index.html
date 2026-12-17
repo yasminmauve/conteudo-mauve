@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* month picker */
 .months{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);padding:10px 0 8px}
 .months .yr{font-size:11px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:.08em;margin-bottom:6px}
-.mrow{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;overflow-x:visible;padding:0 12px;justify-content:center}
 .mrow::-webkit-scrollbar{display:none}
 .mbtn{flex:0 0 auto;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:#262626;display:flex;align-items:center;gap:4px}
 .mbtn.on{background:#000;color:#fff}
