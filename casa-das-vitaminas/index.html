@@ -253,7 +253,7 @@ function render(){
     return;
   }
   $("hl").innerHTML = HIGHLIGHTS.map(([n,img]) => `<div class="hli fix"><div class="ring"><div style="${img?`background-image:url(${B(img)})`:""}"></div></div>${n}</div>`).join("");
-  const vp = POSTS.filter(p => mk(p.d) <= month).sort((a,b) => pd(b.d) - pd(a.d));
+  const vp = POSTS.filter(p => mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d));
   const list = tab === "reels" ? vp.filter(p => /reels/i.test(p.f)) : vp;
   if (!list.length){ feed.innerHTML = `<div class="empty">${tab==="reels" ? "Nenhum reels até este mês." : "Este mês não tem conteúdos nesta grade."}</div>`; return; }
   let html = '<div class="grid">';

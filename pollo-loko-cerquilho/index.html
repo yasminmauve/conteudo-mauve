@@ -279,7 +279,7 @@ function renderMonths(){
   }).join("");
   const on = $("months").querySelector(".on"); if (on){ const r=$("months"); r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth)/2; }
 }
-function visiblePosts(){ return POSTS.filter(p => mk(p.d) <= month).sort((a,b) => pd(b.d) - pd(a.d)); }
+function visiblePosts(){ return POSTS.filter(p => mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
 function render(){
   renderMonths();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
