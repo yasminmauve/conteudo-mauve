@@ -78,6 +78,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;background:#f2f2f2}
 .slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.slide.vid{aspect-ratio:auto;height:min(72vh,177vw);background:#000}
+.slide.vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .slide.wip{display:grid;place-items:center;color:#757575;font-weight:600;background:#e0e0e0}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .arr svg{width:14px;height:14px}
@@ -185,7 +187,7 @@ const MONTHS = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV
 const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 
 const POSTS = [
- {d:"2026-12-08",t:"10h",f:"Reels",s:["v1"],
+ {d:"2026-12-08",t:"10h",f:"Reels",v:"video/dez-08.mp4",s:["v1"],
   cap:`O Sushi chegou para apresentar a Smart Vet! 🐾
 
 Aqui o seu pet encontra:
@@ -207,7 +209,7 @@ Por isso, a rotina de cuidado é assim:
 Agora me conta: você lembra a data da última vacina e do último vermífugo? Se precisou pensar, pegue a carteirinha e chame a Smart Vet no WhatsApp. A gente coloca tudo em dia para você! 🧡
 
 Marque quem tem pet em casa e precisa ver isso!`},
- {d:"2026-12-15",t:"10h",f:"Reels",s:["v2"],
+ {d:"2026-12-15",t:"10h",f:"Reels",v:"video/dez-15.mp4",s:["v2"],
   cap:`Você sabia? Em cerca de 3 a cada 10 lares com cão ou gato, nem todos os pets estavam vacinados contra a raiva (IBGE, PNS 2019). Em números: são cerca de 11 milhões de lares com algum animal sem a vacina em dia.
 
 E a raiva ainda circula: só em 2026, Santa Catarina confirmou 27 casos em bovinos (Cidasc-SC).
@@ -232,7 +234,7 @@ Nos dias quentes:
 Se ele ficar muito ofegante, fraco ou com a língua arroxeada: leve para um lugar fresco, molhe o corpo com água sem gelo e procure atendimento na hora.
 
 Nessa hora, cada minuto conta. Salve agora o número do plantão 24h da Smart Vet e mande este post para quem tem um pet assim em casa! 🧡`},
- {d:"2026-12-22",t:"10h",f:"Reels",s:["v3"],
+ {d:"2026-12-22",t:"10h",f:"Reels",v:"video/dez-22.mp4",s:["v3"],
   cap:`Assunto que ninguém gosta, mas que é super importante: vermes!
 
 Eles podem estar no seu pet mesmo que ele more só dentro de casa. Fique de olho em:
@@ -256,7 +258,7 @@ Agende a vermifugação do seu pet na Smart Vet, clínica veterinária 24 horas.
 Quantas dessas você achava normal? Se reconheceu algum sinal no seu pet, não deixe para amanhã. Chame a Smart Vet agora: estamos de plantão 24 horas em Balneário Barra do Sul. 🧡
 
 Compartilhe com quem tem pet!`},
- {d:"2026-12-29",t:"10h",f:"Reels",s:["v4"],
+ {d:"2026-12-29",t:"10h",f:"Reels",v:"video/dez-29.mp4",s:["v4"],
   cap:`O verão chegou no litoral, e calor demais é perigoso para o seu pet! ☀️
 
 Salva esse vídeo e compartilha com quem tem pet:
@@ -279,20 +281,20 @@ Pense no que ele comeu nas últimas horas:
 Vomitou mais de uma vez, está abatido ou você viu sangue? Não dê remédio por conta. Ligue agora para o plantão 24h da Smart Vet. 🧡
 
 Salve este post e mande para quem tem pet!`},
- {d:"2027-01-05",t:"10h",f:"Reels",s:["jr1"],
+ {d:"2027-01-05",t:"10h",f:"Reels",v:"video/jan-05.mp4",s:["jr1"],
   cap:"Pet não é só quem late ou mia. Na Smart Vet, aves, répteis, roedores e outros pets não convencionais também têm atendimento. E como eles escondem o mal-estar, quanto antes a gente olhar, melhor. Marque quem tem um pet diferente em casa e salve o nosso WhatsApp, no link da bio. Estamos aqui 24 horas."},
  {d:"2027-01-07",t:"10h",f:"Carrossel",s:["jc2_1", "jc2_2", "jc2_3", "jc2_4", "jc2_5", "jc2_6"],
   cap:"Praia e piscina são alegria para o pet, mas a água que fica na orelha e na pele pode virar otite e irritação. Enxágue, seque bem e observe. Se ele balança a cabeça ou se coça demais, não espere passar. Salve este post e marque quem leva o pet para a praia. Chame a Smart Vet no WhatsApp, no link da bio."},
- {d:"2027-01-12",t:"10h",f:"Reels",s:["jr3"],
+ {d:"2027-01-12",t:"10h",f:"Reels",v:"video/jan-12.mp4",s:["jr3"],
   cap:"Emergência não avisa, e os primeiros minutos contam. Calma, orientação e transporte seguro são o caminho. Nenhuma dica substitui o veterinário: na dúvida, ligue. A Smart Vet atende 24 horas em Balneário Barra do Sul. Salve o contato como \"Veterinário 24h\" (WhatsApp na bio) e compartilhe com quem tem pet."},
  {d:"2027-01-14",t:"10h",f:"Carrossel",s:["jc4_1", "jc4_2", "jc4_3", "jc4_4", "jc4_5", "jc4_6"],
   cap:"A maioria das intoxicações acontece dentro de casa, e quase sempre com algo que a gente nem imagina que seja perigoso. Salve este post, mostre para a família e deixe tudo fora do alcance do pet. Se acontecer, não espere: chame a Smart Vet no WhatsApp, no link da bio. Atendemos 24 horas."},
- {d:"2027-01-19",t:"10h",f:"Reels",s:["jr5"],
-  cap:""},
+ {d:"2027-01-19",t:"10h",f:"Reels",v:"video/jan-19.mp4",s:["jr5"],
+  cap:"Cuidar de filhote recém-nascido dá trabalho, mas cada detalhe faz diferença! 🐶🍼\n\n5 cuidados para ter na ponta da língua:\n1️⃣ Leite próprio para filhotes: leite de vaca pode causar diarreia\n2️⃣ Leite morninho, nunca quente nem gelado\n3️⃣ Barriguinha para baixo na hora da mamada\n4️⃣ No ritmo dele: se for rápido demais, existe risco de engasgo\n5️⃣ Mantenha o filhote aquecido\n\nE o mais importante: filhote precisa de acompanhamento veterinário desde o começo. 🩺\n\nTem filhote em casa? Agende a primeira consulta na Smart Vet, pelo WhatsApp no link da bio. Atendemos 24 horas. 🧡\n\nSalve e compartilhe com quem acabou de ganhar um filhote!"},
  {d:"2027-01-21",t:"10h",f:"Carrossel",s:["jc6_1", "jc6_2", "jc6_3", "jc6_4", "jc6_5", "jc6_6"],
   cap:"Ave quietinha nem sempre é ave tranquila. Elas escondem a doença por instinto, e o tutor precisa conhecer os sinais. Salve este post e marque quem tem uma ave em casa. Para tirar dúvidas ou agendar, chame a Smart Vet no WhatsApp, no link da bio. Atendemos 24 horas."},
- {d:"2027-01-26",t:"10h",f:"Reels",s:["jr7"],
-  cap:""},
+ {d:"2027-01-26",t:"10h",f:"Reels",v:"video/jan-26.mp4",s:["jr7"],
+  cap:"Vai levar o pet para a praia? Siga este passo a passo! 🏖️🐾\n\n☀️ Sol forte e areia quente podem causar insolação\n🧴 Sal, areia e sol irritam a pele e podem causar dermatite\n\nPara curtir com segurança:\n1️⃣ Vá cedo ou no fim da tarde\n2️⃣ Leve sombra e água doce\n3️⃣ Use protetor solar próprio para pets no focinho e nas orelhas\n4️⃣ Teste a areia com a mão antes de deixar o pet pisar\n5️⃣ Dê banho de água doce e seque bem\n\nFique atento: respiração ofegante e moleza são sinais de alerta. Na dúvida, chame a Smart Vet! 🚨\n\nSalve o nosso WhatsApp, no link da bio. Atendemos 24 horas em Balneário Barra do Sul. 🧡"},
  {d:"2027-01-28",t:"10h",f:"Carrossel",s:["jc8_1", "jc8_2", "jc8_3", "jc8_4", "jc8_5", "jc8_6"],
   cap:"Filhote novo é alegria e também responsabilidade. A primeira consulta, a casa segura e a alimentação certa fazem toda a diferença nos primeiros meses. Salve este post, marque quem acabou de ganhar um filhote e agende pelo WhatsApp da Smart Vet, no link da bio. Atendemos 24 horas."}
 ];
@@ -373,9 +375,9 @@ let cur = null, idx = 0;
 function openPost(i){
   cur = POSTS[i]; idx = 0;
   const sl = cur.s.length ? cur.s : [null];
-  $("track").innerHTML = sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">Arte em produção</div>`).join("");
+  $("track").innerHTML = cur.v ? `<div class="slide vid"><video controls playsinline preload="metadata" poster="${B(cur.s[0])}" src="${cur.v}"></video></div>` : sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">Arte em produção</div>`).join("");
   $("dots").innerHTML = sl.length > 1 ? sl.map((_,k) => `<i${k?"":' class="on"'}></i>`).join("") : "";
-  $("meta").innerHTML = `<span class="chip pub">${pubTxt(cur)}</span><span class="chip">${cur.f}${sl.length>1?` · ${sl.length} lâminas`:""}</span>${/reels/i.test(cur.f)?`<span class="chip">Prévia: capa do vídeo</span>`:""}`;
+  $("meta").innerHTML = `<span class="chip pub">${pubTxt(cur)}</span><span class="chip">${cur.f}${sl.length>1?` · ${sl.length} lâminas`:""}</span>`;
   $("cap").innerHTML = `<b>smartvet.bbs</b> ${esc(cur.cap)}`;
   $("ov").classList.add("on"); document.body.style.overflow = "hidden";
   $("track").scrollLeft = 0; upd();
@@ -390,7 +392,7 @@ function go(k){ const t = $("track"); idx = Math.max(0, Math.min(t.children.leng
 $("track").addEventListener("scroll", () => { const t = $("track"); const k = Math.round(t.scrollLeft / t.clientWidth); if (k !== idx){ idx = k; upd(); } }, {passive:true});
 $("prev").onclick = () => go(idx-1);
 $("next").onclick = () => go(idx+1);
-function closePost(){ $("ov").classList.remove("on"); document.body.style.overflow = ""; }
+function closePost(){ document.querySelectorAll("#track video").forEach(v => v.pause()); $("ov").classList.remove("on"); document.body.style.overflow = ""; }
 $("close").onclick = closePost;
 $("ov").addEventListener("click", e => { if (e.target === $("ov")) closePost(); });
 
