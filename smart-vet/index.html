@@ -79,6 +79,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;background:#f2f2f2}
 .slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 .slide.vid{aspect-ratio:auto;height:min(72vh,177vw);background:#000}
+.slide.vid{position:relative}
+.slide.vid .pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;cursor:pointer;z-index:2}
+.slide.vid .pl svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.slide.vid.on .pl{display:none}
 .slide.vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .slide.wip{display:grid;place-items:center;color:#757575;font-weight:600;background:#e0e0e0}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
@@ -375,12 +379,20 @@ let cur = null, idx = 0;
 function openPost(i){
   cur = POSTS[i]; idx = 0;
   const sl = cur.s.length ? cur.s : [null];
-  $("track").innerHTML = cur.v ? `<div class="slide vid"><video controls playsinline preload="metadata" poster="${B(cur.s[0])}" src="${cur.v}"></video></div>` : sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">Arte em produção</div>`).join("");
+  $("track").innerHTML = cur.v ? `<div class="slide vid"><video controls playsinline webkit-playsinline preload="auto" poster="${B(cur.s[0])}" src="${cur.v}"></video><button class="pl" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>` : sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">Arte em produção</div>`).join("");
   $("dots").innerHTML = sl.length > 1 ? sl.map((_,k) => `<i${k?"":' class="on"'}></i>`).join("") : "";
   $("meta").innerHTML = `<span class="chip pub">${pubTxt(cur)}</span><span class="chip">${cur.f}${sl.length>1?` · ${sl.length} lâminas`:""}</span>`;
   $("cap").innerHTML = `<b>smartvet.bbs</b> ${esc(cur.cap)}`;
   $("ov").classList.add("on"); document.body.style.overflow = "hidden";
   $("track").scrollLeft = 0; upd();
+  const vd = $("track").querySelector("video");
+  if (vd){ const sl0 = vd.parentElement, bt = sl0.querySelector(".pl");
+    const go = () => { const r = vd.play(); if (r && r.catch) r.catch(() => { vd.controls = true; }); };
+    bt.addEventListener("click", e => { e.stopPropagation(); vd.muted = false; go(); });
+    vd.addEventListener("play", () => sl0.classList.add("on"));
+    vd.addEventListener("pause", () => { if (!vd.ended) return; sl0.classList.remove("on"); });
+    vd.addEventListener("ended", () => sl0.classList.remove("on"));
+  }
 }
 function upd(){
   const n = $("track").children.length;
