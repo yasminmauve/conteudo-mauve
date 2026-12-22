@@ -201,6 +201,48 @@ const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
 
 const POSTS = [
 {
+  "d": "2027-01-07",
+  "t": "8h",
+  "f": "Reels",
+  "s": [],
+  "wip": "Vídeo em produção",
+  "cap": {
+   "pt": "Boas notícias para as famílias! A nossa sala de pré-escolar vai reabrir com uma dinâmica nova de aprendizagens junto da natureza. Mais tempo ao ar livre, mais descoberta com as próprias mãos e muita aprendizagem em grupo. As inscrições no Atelier dos Trakinas estão abertas. Faça a inscrição ou entre em contacto através do link da bio."
+  },
+  "roteiro": {
+   "tit": "TEXTO EM VÍDEO (SEM NARRAÇÃO)",
+   "fala": "Boas notícias para as famílias! Uma sala de pré-escolar com dinâmica nova. Menos paredes, mais natureza. Mais tempo ao ar livre. Descobrir com as próprias mãos. E aprender em grupo. Pré-escolar junto da natureza. Inscrições abertas!"
+  }
+ },
+ {
+  "d": "2027-01-14",
+  "t": "8h",
+  "f": "Reels",
+  "s": [],
+  "wip": "Vídeo em produção",
+  "cap": {
+   "pt": "Quem disse que aprender é ficar sentado? Na pré-escolar do Atelier dos Trakinas, brincar à cozinha, regar uma planta, trepar a uma árvore, ver a horta crescer e sujar as mãos são formas de aprender todos os dias. Qual destas atividades o seu filho ia adorar? Conte-nos nos comentários. As inscrições estão abertas."
+  },
+  "roteiro": {
+   "tit": "TEXTO EM VÍDEO (SEM NARRAÇÃO)",
+   "fala": "Quem disse que aprender é ficar sentado? Brincar à cozinha também é aprender. Regar uma planta ensina paciência. Trepar a uma árvore ensina equilíbrio. Ver a alface crescer ensina a esperar. Sujar as mãos também ensina. Pré-escolar junto da natureza. Inscrições abertas!"
+  }
+ },
+ {
+  "d": "2027-01-21",
+  "t": "8h",
+  "f": "Reels",
+  "s": [],
+  "wip": "Vídeo em produção",
+  "cap": {
+   "pt": "O que o seu filho vai contar quando chegar a casa? Letras, plantas, cozinha com os amigos, terra, lama e muita brincadeira ao ar livre. É assim um dia na pré-escolar do Atelier dos Trakinas. Marque quem gostava de ouvir estas histórias ao fim do dia. As inscrições estão abertas."
+  },
+  "roteiro": {
+   "tit": "TEXTO EM VÍDEO (SEM NARRAÇÃO)",
+   "fala": "O que ele vai contar quando chegar a casa? \"Hoje escrevi as minhas letras!\" \"Reguei a minha plantinha!\" \"Cozinhei com os amigos!\" \"Mexi na terra e na lama!\" \"E brinquei ao ar livre!\" Pré-escolar junto da natureza. Inscrições abertas!"
+  }
+ },
+{
   "d": "2027-01-04",
   "t": "8h",
   "f": "Carrossel",
@@ -635,7 +677,7 @@ function render(){
   let html = '<div class="grid">';
   list.forEach(p => {
     const i = POSTS.indexOf(p);
-    if (!p.s.length || !p.s[0]) html += `<button class="cell wip" data-p="${i}">${/reels/i.test(p.f)?IREEL+"Reels para gravar":"Arte em produção"}<br>${dd(p.d)}</button>`;
+    if (!p.s.length || !p.s[0]) html += `<button class="cell wip" data-p="${i}">${/reels/i.test(p.f)?IREEL+(p.wip||"Reels para gravar"):"Arte em produção"}<br>${dd(p.d)}</button>`;
     else html += `<button class="cell" data-p="${i}"><img loading="lazy" src="${B(p.s[0])}" alt="Post de ${dd(p.d)}">${/reels/i.test(p.f)?IREEL:isCar(p)?ICAR:""}<span class="dt">${dd(p.d)}</span></button>`;
   });
   plist.forEach(p => {
@@ -656,7 +698,7 @@ function openPub(i){
 let cur = null, idx = 0, lang = "pt";
 function showRot(){
   const r = cur.roteiro;
-  $("rot").innerHTML = r ? `<div class="rot"><h4>ROTEIRO PARA GRAVAR</h4><div style="white-space:pre-wrap">${esc(r.fala)}</div></div>` : "";
+  $("rot").innerHTML = r ? `<div class="rot"><h4>${r.tit||"ROTEIRO PARA GRAVAR"}</h4><div style="white-space:pre-wrap">${esc(r.fala)}</div></div>` : "";
 }
 function showCap(){
   $("lang").innerHTML = "";
@@ -666,7 +708,7 @@ function showCap(){
 function openPost(i){
   cur = POSTS[i]; idx = 0;
   const sl = cur.s.length ? cur.s : [null];
-  $("track").innerHTML = cur.v ? `<div class="slide vid"><video controls playsinline webkit-playsinline preload="auto" poster="${B(cur.s[0])}" src="${cur.v}"></video><button class="pl" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>` : sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">${/reels/i.test(cur.f)?"Reels para gravar":"Arte em produção"}</div>`).join("");
+  $("track").innerHTML = cur.v ? `<div class="slide vid"><video controls playsinline webkit-playsinline preload="auto" poster="${B(cur.s[0])}" src="${cur.v}"></video><button class="pl" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>` : sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">${/reels/i.test(cur.f)?(cur.wip||"Reels para gravar"):"Arte em produção"}</div>`).join("");
   $("dots").innerHTML = sl.length > 1 ? sl.map((_,k) => `<i${k?"":' class="on"'}></i>`).join("") : "";
   $("meta").innerHTML = `<span class="chip pub">${pubTxt(cur)}</span><span class="chip">${cur.f}${sl.length>1?` · ${sl.length} lâminas`:""}</span>`;
   lang = "pt"; showCap(); showRot();
