@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poliestética Faro · Grade do Instagram</title>
+<style>
+:root{--bg:#fff;--fg:#000;--muted:#737373;--line:#dbdbdb;--soft:#efefef;--blue:#0095f6}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fafafa;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;border-left:1px solid var(--soft);border-right:1px solid var(--soft)}
+/* month picker */
+.months{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);padding:10px 0 8px}
+.months .yr{font-size:11px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:.08em;margin-bottom:6px}
+.mrow{display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+.mrow::-webkit-scrollbar{display:none}
+.mbtn{flex:0 0 auto;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--soft);color:#262626;display:flex;align-items:center;gap:4px}
+.mbtn.on{background:#000;color:#fff}
+.mbtn.lock{color:#a8a8a8}
+.mbtn svg{width:11px;height:11px}
+/* header */
+.top{display:flex;align-items:center;justify-content:center;height:44px;font-weight:700;font-size:16px;gap:4px}
+.prof{display:flex;align-items:center;gap:22px;padding:6px 16px 0}
+.avatar{width:86px;height:86px;border-radius:50%;flex:0 0 auto;padding:3px;background:var(--line)}
+.avatar .in{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#fdf3f6 center/cover no-repeat}
+.logo{background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADcANwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopvegB1FNooAdRTaKAHUU2igB1FNooAdRTaM+9ADqKbn3oz70AOoptGaAHUU2igB1FNooAdRTaKAHUUg6UtABRRRQAUUUUAFNPWnU09aACiiigAoooyKACimO6oNzMB9TVGfVYI5PLRg8nopzWVWtCmrydioxbNHNRvKiH5mA+prNMt/OflG1T6Cl/s92+aSVvxrlliakvgjcpRS3LMuo2sQy84x/s81Rk8T6PBkSXDj/gNOk07TiuJifrnAqhPofhWZts0kbNj/n42/yNZupit1ZGiUOtyeLxj4fkbB1FU5x84x+tattqen3gza3sEv8AuODXJXXw88MX6lreR4zjGUff/OsK4+GV5bMZtK1VnkHADnYw/HNS8Tio6uCa8jeNKhPTma9T1PeuM7hinAg9K8og1Xxp4XkxqSyXFqp5aQlx+DV2WheM9K1cCIOIJmP3SRzW9DMKdWXK1yvzM6mEnFc0dV5HS0UgYEfez70uR613HIFFFFABRRRQAo6UtIOlLQAUUUUAFFFFABTT1p1NPWgAoopMjNK4AcDrisPxN4r0bwrp32rVblYy3EaZG5z7CuY+JvxS0rwHYeQgW61iZcQWy84znBb29u9eeeDPh1r3jzVf+Ey+Il5cNbufMis2JAcdRx2UZPFcdfEWfs6e/wCR10aCa56rsj0LS9f1vxo+60tTaWJOPMOfmHrn15rq4LHT9IgxLKGcc7pDyawX8UWlvKPD/hW0SeWJQqiJfkj7c+n41p6foF3O63esXfmzHrGhyo9q4Yrnl+79993sjSporP3V0XVltdSkuMpbWxZc43jpT1sr+X/WS7F9Aa0o7eOIAIoUDsKkJ5xXdDCtr95K/ocrkr+6Y0/h61ul2XBkkBHPzkVmSfDnwvKD5mnkk/xCVgf511mcDnigEEZyMeorRYWl/KL281sziH+F/h9FJsbnU7F+oeC5YYP0qA+FvGekHzNG8WTX8Y5+zajGGB/4EOa77POKO+KHhqa1WhSrz66nAjxpc6fItr4z0JrBScC6VfNhPb8O9T3XhPR9ZUanoNxHG7HcGifcjH8Oh9q7KeCCeNo7iFHVhgqyggj0I71yp8KyaLfvqHhmbyRId01jJkxSfQfw1z4mgpKzV1+JrSrdYOz/AAGWGr3+i3YsdZLFM/LIenp/SuvimSWISIQVbpisSN7bXLRobmHyp/4426qfb2qvYifRLo28zlrdjlGJ4Hbr+Fc9GtLDtRfvQ79vUqrGM9bWkdODmimRsGjDAgg9/Wn17CaexxNWYUUUUwFHSlpB0paACiiigAooooAKaetOpp60WuFxCRmuO+I3jq18C+E5b9isl442W8GeWY98eldVe3MNnZSXc7hY4lLsScdK8J0/Spfiv8UX1XU/MGkWLgxxn7pAOQP1rixddwtTp/EzrwdBTbqVPhRV+GHw2vPEOrSfEfx2GmlmczQ20pJU+jEHoB2HtXZ6zrereMtabw54TkeCyjOLm8VcDHQgHp0x0roPErXeomLwtoymFZAPNkiGBFH0xx06Vt6BoFj4f0pLGxiAAHzyH7znuTXHCi6j9nT2+0+/kb1KtlzyWvRdkR+G/DNhoGmRwwr5kgGGmI+Zq3VwBgDgUinIxjGOg9qdwK9WnBUo8sVZHnym5u7Zg+Ip/E9vEreHbGwvGI+aO5dkP4EHFeWeKPij8UfCtpLc6h4DtxBH1mjdmQD1JzXtsskcSmSRgoHUk4FeffEvXdCu/h9qWnrf2880kYURxuHIOe+K48ZJwpymp2aOrCq80nG6PHB+0p4vulVbfRtNgdjnPJyPxNdNb+Mvjpq9lHeaZottHBKNyMYQQ3uDmvGI9AdJFwgCDOCB1/KvrXwPfWek/C7Sjf3CQqI9v70hf514OW4ueMnKM5tJHqYyhTw8U4Ru2eeG8/aOkAYW+nKuOyp/jVefV/2h7Fd0lhDMo+YmOBH/AA4r3a2v7G8j8y1uoZl9Y3DY/KpgwzuHKkdua99YTmj7tR/eeasTyvWmvuPnWH45eNdCuVg8T+Gd+Tz+4MRP07GvQPD3xq8K626R3AnsnbjEgyoP1rudT0HSdZs3tdRsLe4ifqrx8j8a8U8Z/CsaHPJqeiozWPURAcxe30rzcS8bglzxlzROqi8NinaS5We1TRxX8KXthMjEj5HQ5BHpxStCt9AYphiVOoNeJeDPGOo+Hr1I7iVp7JuGUnO2va4LmK7tU1O0bMbjJA9KeGxtHFxbj81+pz18LUw7tL7xun3bRzm1nBABwpbjitgEHp24rIvoxLarcQjD/eFXrGdZrRWyNw4Ye9d2Cm4SdCbvbZ+RxzSfvLYs0UAg9DmivSMxR0paQdKWgAooooAKKKKACmnG73p1Rt9484xzmhgec/FrV5k0SDQNPdvtV64GU5IGenHr/Stfw7o9r4O8FQ2kYBmK5dj1dyM4rES1HiP4sfaJPmt7QZUdRxmuzu7f7XqENufux/Mfr/nFeCqrqznWX+FHqTap040l6sTRNO+zwG9nybqc7nJ6j2rXHTGOnFKAAMKOBSE7VPr1r16FFUqagedKTm9Qdgiksdo7k15/4s+JMOlbrHRUiu73puLblU88cd6u+L9YuTbnT7OQDeuXdTyOSMVmeE/BVrJOuo38RmKtuQsOp9TXhYnM6tat9VwnzZ3UKFOnH2lVaGFY+EPGPjd1vPE2u3VnZHpbw5Xd349uf0ro9V+H3hzTPCFxHb2XmSKBiWVizE136oFXaFAA7CqGuIZNDmTBOSvGPeuqtl1KnQk56ytuyVi5yqq2iPnk6PG2VETfKTgY9xXryeF4PEPw5tdOmZ4WRTtI4w3vXJ/2cwlP7tuc9q9W0eIR6TGo6En+dfOcPwjVnOD2sejmNb3ItPU8MutH8R+DtUPk3lwhXlZFJ2t7enavSvBnjddXjFlqhWG8XoT8of8APv1ra8U6JDquiyJt/eqMqe9eY2Olz2V8JkDCWNvStsTVrZViUou8GZp08VR1+JHto5ANQ3dvFd2j20yBkcYINQaTcG502N2I345FXScYNfYwnGtTUlszxWuSVkeI6z4cWx1yWBYQITyOPeu18EXDRQnT5X3L/CD6YFXvEWnxy3wlK5JUdPqaraLbCDVldVIwuMYr4anD6pmNul7Hs1Kzr0NTpox8z2zDAz8pPpVbT822oSwOcbuRmrlx8kiSepqpdL5eoRznjPGTX1FZey5Zdn+Z5KeljWUBRilpFOVz60tetHa5k9xR0paQdKWmAUUUUAFFFFABVe6cJaSsSBhT1qxVTUADYSBiAMdTWdZ2hJ+RUd0cz4Oswsl5duhDtJxkdq3dPVnvZ5n5+YgGmaPAILCQr/ESf0q1ZJsgbg8sT/KvJwUbQpr1ZtVnzOTLQ6YqnqdyLayZgRuPAq2ODmuf1qffIsee9dOa4h0MNKS3Iox5pJGGLUXV8u8Fi559q7WxgW3tFiQYArnrKEDUY8e2a6lQBnH6V5HDlFNSr9WdGLltEWqmpAGwI/2l/mKknuIofneQDHbNZN7q8MtuUjBPavZxlen7KUb62OanF8yOdNsqxljx9fqK7PTdo02MAjvXJSeYWOUYjGela9rrkFvaJE8L5A7CvmMjlHDVpe00ujtxEZTSsbsqq0TjI+7Xn1zEseoTbSOtdPL4iiaJhFC+SPSuaFpf39w7wwSAFvvFTWmfVY4nkjT1aHhacoXcjqfDjZsST64/QVsscKAT16VR0q0e109I3Hz9TVq5nS3tmnk6IM819Dl6lRw0VU7HBUTlUaRha1KonVAwJAyRnpzUOjATaluU5A9K5bUNXkutQlmjbIZtowc12vhuzaGxWd1IZxnkV8lhG8fmTmtkz0K1J0qWpq3ibrY4GSpzgVRviJNPjlPbmtCY/uWJ4+Ws66/5Aa5r6zHK0ZehwU1szRtXD2cbZ6ipqqacQdOTHpVuuyg+anF+REt2KOlLSDpS1sIKKKKACiiigAqrfLvspFx2zVqoZ8mGQDuKiqrwa8hrcpacx/sxwOSCRj8KsWL77Yn0YiqGlSj99FuHytkjNT2D7JpoP7rk49jXl4KXMqcvVGktmaB9a4jxFd+Rq4TcBnnr7mu2P3WHrXnHjktbawkrAqpHDHgGuPihtYO8e515dDnqqJq6PerLfgb1J3DvXUXtwbWwMo4xmvG9H13yNbttzqqM+CxOBXrerWp1DRXSHLOVypU9a8zhzFSlgqih8S2N8woKnWinszN01m1W6aVnO1Tjb2rUvPKsrBnWJMA9cVh+C4L2BLqO8geMhwoLAjIrY8RHy/D8zZ4A616uApOGCdSfxWd7nNV/jKmtjCPiRxKAscZBOMkV0lpsurVZnijyeny1462rxq4Bbdg5xnjqK7bSfEGqR6RF5WhzyqckMhODya8fJM1lWrSVXVI7sZg3GK5Ts/sqbuI4x/wGpViVV4AH0GK5P/hI/EUnEHhm4P8AtMcf0pftXjS7XAsIrRemWYE/z/pX1H1uktot/I836vP7UkdRLcQ20TSXMyRIOcs2K8z8VeMxqsh0vSVZwD8zoc7jn2rak8I6xqzhtW1gmLoY4yf/AK1bWk+E9I0rmC2DODnfJya4MZHF4793BckOvc6KToUffb5n+BzfhPwvdO6XmqR7EB+WPHX616CihF2qMAcAUoAUYAA+lHavRy/LqOBp+zprfqcmIryrS5pMhuyFtJCSAMd6ytVlMWgJ9RVvV5dtskYPLuAB61h+J7hsW+nxH5mPauXMZ+5P0S+8dGPNJI6LTBjSYfdc1bqvaKUsYkwRhQOfpVivUox5acV5IxnuxR0paQdKWtSQooooAKKKKACmEZPNPpp61Mr20GjnUP2HxQ0bDEcqE81Z3G38RIDwtwo5Pr6UzxDbuYo7uJTviPJA7UtwwvdJS6hIMsYDLjkgjrXgq9GpOj/K+ZenU6d0pdzZUkscjvXIfETR5tS8LSTWgJuLcbwAM5HpXTafeJd6fHcBlyR8wz0NTyIkiGN1yCPwr1MRRhjKDpvaSM6VWVGqprofKb6g6SYBKsvUHjBBr6E8CeII9c8K25LDz4x5bYPoB/jXl3xL8A3OmXc+s6ZbtLbS/O6oCdh5z+HSuT8D+Nrvwtr0UkgLWUjbJ4s9R6ivhMulPKca6c/heh9Liqccdh1Onuj6lC4bhcfSsbxe5Twldn/ZH8xWhpmo2ep6dHd2M6TROMhgwP5+9ZXjZwvgy7JOOB/MV9zjGnhptbWPm6Kca0YvueCi5LOQfUf0r3zwgAfB9mdoPB6/U188ROGm6jORx+VfQ3g5lPhCzAYE7T39zXw/CH+8z9D6LPf4MfU3unYCkkkWKIu7BVHJJqO5vILSBpriRY0UcljiuKk1e78WastnpvmR2MbYklwfmx1Gfyr7jFYxULQWs3sj52lQlPV7Hbwzx3EQkj5U9COhqVelRQwpb2yQxg7UGBUo4FdcLuKctzHZsXGaaQd4wfqKzdR13SNNnWG+ukSQjIXPNMvtYt4tIF3bSrMZOIhHyWJ9qyliIK6vqjRUpStpuMeRb3XgQQ0Vvwcc/N61zKvLrXxHHl5MFucsRyBWlqt8vhvwhLczH/SpuSPVj2/lUXgTS54NNl1O6QrLdNvAPpgV4sm8RXjRe9+Z/odtOKp05VPkjsh6Y47UtFFfQpHmCjpS0g6UtMYUUUUAFFFFABTT96nU09aAIpYRNC0b8qwxXMWdw2l66+nXZxHMcxluB6f0rrKw/EejtqVl5tudlzGPlavKzGhJpVqS96P4rqb4eST5Hsw507VdmALac59latpHR1yhyK5TSNTS/tG0jUlZbhfl3Pxux3FXYr+fSp1tL8Fov+WcwH8/SsMHjoQimn7j/B9jWpRk/d6r8TcmiS4iaKRFdDwVYZBrynxd8GbLU5pL3QZRaTP8z27jMbn29K9XjkR41cOp3dCDTsj1r0MVg6OLh+8Sa7mdHEzw8rwdj560j/hPvAV+U/s67mswcGLazxke2BXol74iHir4aX1z9gubSVdqtFKpBDAgnHtyK79kD8Ngr6EA1heJxBD4cuVCKhcAbQAM8ivKeBeDw9RKpeNnozt+txxFSLlC0r7nzvHbyiVZG6ghuPSvV9D8aT23hu2stO06Sa4246fL19K5FtPUKf3TD5epH0r1HwJHYN4dAiWLzEchhgEjpXyfDtKpUxEo05cuh6+aVqbppyV7MxV8M+JfE1wJPEF5JbWfUQxtyf8A61d1pemWek2S29pCFVeM45PvVsEnsAO1OHSv0HDYGnQd1q+73PmquKlVXLsuwL3PPJ70hySQPTNKWVRliAPesfV9et9P2xRKLmdsYiQ810VasaavJ2M4Qc9EjjvH3hS/1LUF1GCZTGq4dC2PX/GrngjSbvT9HW91pz5cQPkpJwEHXJzXSiKa7CXOp7YIkG7ySeAf9o1w/iHxFceJNYXw7oBMkecSzx9B65x0r53E4ehhqzxMfiey7s9ahOdamqHRbvsKWufHXjUKCRpdtjHo2Cf15r0yCNIbdYYl2og2gVk+GtAt9B0ZLWJMSHl37k1sgADA7V6mXYWVKLqVPjlq/wDI4sXWjOXJD4ULRRRXpHGKOlLSDpS0AFFFFABRRRQAU09adTT1oAKQ0tJ36UmBy/iDw88yG+09zHcocgD+KqWneJrK8Q6TrsPlzgbcyDGf612jDIGOo9a53XfCVlrJMuzybnHEi8V4WLy+pCbrYTrvHozuo1oyXLV+T7CeTqOkoJbEm7tTz5ROSo9q0bLXLC6AXzBHLnBjkOCPwNcG+peKvCD+Vc27XdoDncQSMdOv4VqW+u+EvEMIW5Itpj1BOwg+xrmw+PUZWi+V/wAr2+TOithXJcz1Xdfqd2GyucjHtVW6srW8I+0x7xjGO1c7FpOpwDOja2fJ6hZT5g/P8qd9o8Y252/YLO77743Az+BPWvV+sqcf3sNPvONUWn7sl+Rqnw/pLN81lEw9+at2mn2OnowtLdYg3UKOprnzq3jDO0eH4h/20X/GmtceNZuVsrG2HTMkmcflminWop+5Td/Qp0pv4pr7zqui89qqXmqWNhGTcXEaHHAyMn8K58aJr1zltT8QOkfeO2+X9TVK5n8DeGgbvUNQtjMvaWXzZD/wEGnVxM7aLl82yY0It9/Q05L/AFfV5PL0+P7PbH5WmkGM/SnPDonhW0bUL+cBwCfOlbLE+gBrh9R+K014DaeEdKluJW4R3GefYCpNJ8C+I/EE/wDaXjHUZNh5FtHkHHoa872zlO1JOc+72R3Rw6jHmqvlj26shvvEHiLx9dHTtAie1sWOHmAPIz1J9K73wt4UsPDllshAec/6yVupOB09q1NN0qx0mzW0sLZIolGAVHP4+tXgMDHpXbhcv5Je1rvmn+XocmJxfMvZ0laP9bhkdPSgcik5Jp1er6HHZIKKKKBCjpS0g6UtABRRRQAUUUUAFNPWnU09aACiiigAooo70CbsRzRRzRlJY1dT1DDNcvqXgLRdRVjGklo57wnqfWurwc0YrmxGEpV9KkU0bUq1Sk7wkeV3nw+8T2Tb9D1YDj++Yz+OKypf+FuaVndFd3IXgCMrLn39a9p/OiuD+x6cXenNr0Z2LMpbTin8jweXxV8XoZcLoGosCM8WRP8ASqg8QfGzUXMdvoeowMTje1qI/wDx5sV9B4B6gUYx0AqllnepIbx66U0fPjfD/wCMfiFQura19mgY4aOW4z+OFNdDoXwH0+0nS41rVZb6QHlFTav+fevYvwpa1jldFPmld+pnLMKrVlZehj6V4Z0XRYgmn2EUYzkkjJ/WtdRhfbtS0V3QhGCtFHHKpKbvJhRRRVkhRRRQAUUUUAKOlLSDpS0AFFFFABRRRQAUmKWigBMUYpaKAExRgUtFACYoxS0UWATFGKWiiwCYoxS0UAJijFLRQAmKMUtFACYoxS0UAJijFLRQAmKMClooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==)!important;background-size:cover!important;background-position:center!important}
+.actions .fol{background:var(--blue);color:#fff}
+.hli.fix{cursor:default;pointer-events:none}
+.hli{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hli .ring{margin-bottom:4px}
+.hli.fix .ring{background:var(--line)}
+.cell.pub .ico{top:7px}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px}
+.stats span{font-size:13px;color:#262626}
+.bio{padding:12px 16px 0;font-size:14px;line-height:1.35}
+.bio .nm{font-weight:600}
+.bio .cat{color:var(--muted)}
+.actions{display:flex;gap:6px;padding:12px 16px 4px}
+.actions div{flex:1;background:var(--soft);border-radius:8px;text-align:center;font-size:14px;font-weight:600;padding:7px 0}
+/* highlights */
+.hl{display:flex;gap:16px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.hli{flex:0 0 auto;width:66px;text-align:center;font-size:12px}
+.hli .ring{width:66px;height:66px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)}
+.hli .ring div{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#eee center/cover}
+/* tabs */
+.tabs{display:flex;border-top:1px solid var(--soft);margin-top:10px}
+.tab{flex:1;display:flex;justify-content:center;padding:10px 0;color:#a8a8a8;border-bottom:1px solid transparent}
+.tab.on{color:#000;border-bottom-color:#000}
+.tab svg{width:24px;height:24px}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.cell{position:relative;aspect-ratio:3/4;background:var(--soft);overflow:hidden}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell .ico{position:absolute;top:7px;right:7px;width:20px;height:20px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+.cell .dt{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}
+.cell.wip{background:#e0e0e0;display:grid;place-items:center;text-align:center;color:#757575;font-size:12px;font-weight:600;padding:8px;align-content:center}
+.cell.wip .ico{color:#9e9e9e;filter:none}
+.msep{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em;padding:10px 12px 6px;background:#fff}
+.empty{padding:48px 28px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.empty svg{width:44px;height:44px;margin-bottom:10px;color:#c7c7c7}
+.foot{padding:22px 16px 40px;text-align:center;color:#a8a8a8;font-size:11px}
+/* post modal */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center}
+.ov.on{display:flex}
+.post{background:#fff;width:100%;max-width:480px;max-height:100%;overflow-y:auto;border-radius:0}
+@media(min-width:520px){.post{border-radius:10px;max-height:94vh}}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ph .mini{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#ffb26b,#ff7a59 55%,#f06292);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.ph .who{flex:1;font-size:14px;font-weight:600;line-height:1.2}
+.ph .who small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.ph .x{width:32px;height:32px;display:grid;place-items:center}
+.ph .x svg{width:22px;height:22px}
+.car{position:relative;background:#000}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;background:#f2f2f2}
+.slide img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.slide.vid{aspect-ratio:auto;height:min(72vh,177vw);background:#000;position:relative}
+.slide.vid .pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;cursor:pointer;z-index:2}
+.slide.vid .pl svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.slide.vid.on .pl{display:none}
+.slide.vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.slide.wip{display:grid;place-items:center;color:#757575;font-weight:600;background:#e0e0e0}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.arr svg{width:14px;height:14px}
+.arr.l{left:10px}.arr.r{right:10px}
+.arr[hidden]{display:none}
+.cnt{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.dots{display:flex;justify-content:center;gap:4px;padding:10px 0 2px;min-height:20px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}
+.dots i.on{background:var(--blue)}
+.pb{padding:4px 14px 18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{font-size:12px;font-weight:600;background:var(--soft);border-radius:6px;padding:4px 8px}
+.chip.pub{background:#fff4e5;color:#8a4b00}
+.cap{font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.cap b{font-weight:600}
+.rot{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:#fafafa;font-size:13px;line-height:1.45}
+.rot h4{margin:0 0 8px;font-size:13px;letter-spacing:.04em}
+.rot .k{font-weight:600}
+.rot ol{margin:8px 0 0;padding-left:20px}
+.rot li{margin:0 0 6px}
+.lang{display:flex;gap:6px;margin:0 0 8px}
+.lg{font-size:12px;font-weight:600;background:var(--soft);border-radius:6px;padding:4px 10px;color:#737373}
+.lg.on{background:#000;color:#fff}
+/* stories */
+.sv{position:fixed;inset:0;z-index:30;background:#000;display:none;color:#fff}
+.sv.on{display:block}
+.svin{position:relative;max-width:480px;height:100%;margin:0 auto}
+.bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px;z-index:2}
+.bars i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.svh{position:absolute;top:20px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:2;font-size:13px;font-weight:600}
+.svh small{font-weight:400;opacity:.8}
+.svh .x{margin-left:auto}
+.svh .x svg{width:24px;height:24px}
+.svimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.svimg img{max-width:100%;max-height:100%}
+.svint{position:absolute;left:16px;right:16px;bottom:28px;background:rgba(255,255,255,.95);color:#000;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;text-align:center;z-index:2}
+.svnav{position:absolute;inset:0;display:flex;z-index:1}
+.svnav div{flex:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="months">
+    <div class="yr">TOQUE NO MÊS PARA VER O PERFIL NO FIM DELE</div>
+    <div class="mrow" id="months"></div>
+  </div>
+  <div class="top">poliesteticafaro</div>
+  <div class="prof">
+    <div class="avatar"><div class="in logo"></div></div>
+    <div class="stats">
+      <div><b id="nposts">—</b><span>posts</span></div>
+      <div><b>—</b><span>seguidores</span></div>
+      <div><b>—</b><span>seguindo</span></div>
+    </div>
+  </div>
+  <div class="bio">
+    <div class="nm">Poliestética Faro</div>
+    <div>Estética avançada · Faro, Algarve</div>
+    <div class="cat">Clínica de estética</div>
+  </div>
+  <div class="actions"><div class="fol">Seguir</div><div>Mensagem</div><div>Contato</div></div>
+  <div class="hl" id="hl"></div>
+  <div class="tabs">
+    <button class="tab on" data-tab="posts" aria-label="Posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button>
+    <button class="tab" data-tab="reels" aria-label="Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+  <div id="feed"></div>
+  <div class="foot">Prévia do planejamento. As artes e legendas podem receber ajustes antes da publicação.</div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="post" role="dialog" aria-modal="true">
+    <div class="ph">
+      <div class="mini logo"></div>
+      <div class="who">poliesteticafaro<small>Faro</small></div>
+      <button class="x" id="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="car">
+      <div class="track" id="track"></div>
+      <button class="arr l" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arr r" id="next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="cnt" id="cnt"></div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="pb">
+      <div class="meta" id="meta"></div>
+      <div id="rot"></div>
+      <div class="lang" id="lang"></div>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sv" id="sv">
+  <div class="svin">
+    <div class="bars" id="bars"></div>
+    <div class="svh"><div class="logo" style="width:28px;height:28px;border-radius:50%"></div>
+      <div>poliesteticafaro <small id="svwhen"></small></div>
+      <button class="x" id="svclose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="svimg" id="svimg"></div>
+    <div class="svint" id="svint" hidden></div>
+    <div class="svnav"><div id="svp"></div><div id="svn"></div></div>
+  </div>
+</div>
+
+<script>
+const IMG = {};
+const B = id => (id && id.indexOf("img/")===0) ? id : (IMG[id] || "");
+/* Meses com planejamento enviado (último mês enviado define o que é futuro) */
+/* Meses da grade: de dez/2026 em diante. LAST_SENT = último mês já enviado (AAAAMM) */
+const FIRST = 202612, LAST_SENT = 202701, LAST_SHOWN = 202712;
+const MONTHS = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
+
+const POSTS = [
+ {
+  "d": "2026-12-23",
+  "t": "8h",
+  "cap": {
+   "pt": "Depois das festas, o corpo pede cuidado, não castigo. Marque a sua avaliação."
+  },
+  "f": "Reels",
+  "s": [],
+  "roteiro": {
+   "tit": "ROTEIRO PARA GRAVAR",
+   "fala": "Abertura: [ANTES E DEPOIS: corpo]\n\nFala: \"Natal, ceias, jantares, e o corpo pesado em janeiro? Veja a diferença que um plano feito à medida faz: mais leve, mais definido, sem castigos nem dietas radicais. Na Poliestética Faro, cada paciente recebe o seu protocolo personalizado. Envie-nos mensagem e marque hoje a sua avaliação.\""
+  }
+ },
+ {
+  "d": "2026-12-28",
+  "t": "8h",
+  "cap": {
+   "pt": "Se já tentou de tudo e o corpo não respondeu, falta o plano certo para si. Comente VERÃO e marque a sua avaliação."
+  },
+  "f": "Carrossel",
+  "s": [
+   "img/p-12-28-1.jpg",
+   "img/p-12-28-2.jpg",
+   "img/p-12-28-3.jpg",
+   "img/p-12-28-4.jpg",
+   "img/p-12-28-5.jpg",
+   "img/p-12-28-6.jpg"
+  ]
+ },
+ {
+  "d": "2026-12-30",
+  "t": "8h",
+  "cap": {
+   "pt": "Vai deixar para cuidar da barriga quando o verão chegar? Quem começa agora dá tempo ao corpo para responder e acompanha a evolução com tranquilidade. Cada corpo é diferente, por isso o protocolo é definido após a avaliação. Envie-nos mensagem pelo WhatsApp e marque a sua avaliação na Poliestética Faro."
+  },
+  "f": "Reels",
+  "s": [],
+  "roteiro": {
+   "tit": "ROTEIRO PARA GRAVAR",
+   "fala": "Roteiro | Vai deixar para cuidar da barriga quando o verão chegar?\n\nCena 1\nDeixe-me adivinhar: todos os anos promete que vai começar a cuidar da barriga antes do verão, mas acaba por deixar tudo para a última hora. Acertei?\nCena 2\nE quando chega a altura de vestir aquele biquíni ou aquela roupa mais justa, lembra-se da barriguinha abaixo do umbigo que tanto gostaria de melhorar.\nCena 3\nO que muitas pessoas não sabem é que existem tratamentos que podem ajudar a trabalhar esta zona, melhorar o contorno da barriga e cuidar da firmeza da pele. Mas não existe uma solução igual para todos os corpos.\nCena 4\nPor isso, em vez de esperar pelo verão, aproveite esta altura para começar. Assim, dá tempo ao seu corpo para responder ao tratamento e acompanha a sua evolução com tranquilidade.\nCena 5\nSe quer chegar ao verão de 2027 a sentir-se mais confiante com o seu corpo, comece hoje! Envie-nos uma mensagem pelo WhatsApp e marque já a sua avaliação na Poliestética Faro."
+  }
+ },
+ {
+  "d": "2027-01-01",
+  "t": "8h",
+  "cap": {
+   "pt": "Imagine chegar ao verão de 2027 mais confiante com a sua barriga. O primeiro passo é começar agora. Fale connosco pelo WhatsApp e agende a sua avaliação na Poliestética Faro.\n\nResultados individuais. Protocolo definido após avaliação."
+  },
+  "f": "Reels",
+  "s": [
+   "img/p-01-01-capa.jpg"
+  ],
+  "v": "video/p-01-01.mp4"
+ },
+ {
+  "d": "2027-01-04",
+  "t": "8h",
+  "cap": {
+   "pt": "As rugas do seu rosto incomodam? O resultado que procuramos é uma pele mais luminosa e uniforme, com ar descansado e sem ar de artificial. Cada pele tem o seu protocolo personalizado, desenhado depois de uma avaliação cuidadosa. Entre em contacto pelo WhatsApp e marque a sua avaliação na Poliestética Faro. Comece 2027 com a pele que merece."
+  },
+  "f": "Carrossel",
+  "s": [
+   "img/p-01-04-1.jpg",
+   "img/p-01-04-2.jpg",
+   "img/p-01-04-3.jpg",
+   "img/p-01-04-4.jpg",
+   "img/p-01-04-5.jpg"
+  ]
+ },
+ {
+  "d": "2027-01-06",
+  "t": "8h",
+  "cap": {
+   "pt": "O rosto muda, mas não precisa de perder a sua essência. Se sente que a pele já não está tão firme e que o contorno do rosto perdeu definição, fale connosco pelo WhatsApp e agende a sua avaliação médica na Poliestética Faro."
+  },
+  "f": "Reels",
+  "s": [],
+  "roteiro": {
+   "tit": "ROTEIRO PARA GRAVAR",
+   "fala": "Roteiro | O rosto muda, mas não precisa de perder a sua essência\n\nCena 1\nJá aconteceu olhar para uma fotografia sua de há alguns anos e pensar: o meu rosto está diferente, mas não consigo perceber exatamente porquê?\nCena 2\nPor vezes, não são as rugas que mais nos incomodam. É aquela sensação de que a pele já não está tão firme, as bochechas parecem mais descaídas e o contorno do rosto começa a perder definição.\nCena 3\nE sabe uma coisa? Cuidar destas alterações não significa ter de mudar o rosto ou ficar com uma aparência artificial.\nCena 4\nExistem técnicas que podem ajudar a dar suporte aos tecidos, melhorar a flacidez e valorizar o contorno facial. O mais importante é perceber o que o seu rosto realmente precisa, para procurar um resultado harmonioso e respeitar as suas expressões.\nCena 5\nSe sente que o seu rosto já não tem a mesma firmeza, não precisa de continuar apenas a imaginar como poderia melhorar. Fale connosco pelo WhatsApp e agende a sua avaliação médica na Poliestética Faro."
+  }
+ },
+ {
+  "d": "2027-01-08",
+  "t": "8h",
+  "cap": {
+   "pt": "Já pensou que o verão de 2027 está mais perto do que parece? Quem espera pelo verão fica sem tempo, quem começa agora respeita o seu ritmo e chega com confiança. Fale connosco pelo WhatsApp e agende a sua avaliação na Poliestética Faro.\n\nResultados individuais. Protocolo definido após avaliação."
+  },
+  "f": "Reels",
+  "s": [
+   "img/p-01-08-capa.jpg"
+  ],
+  "v": "video/p-01-08.mp4"
+ },
+ {
+  "d": "2027-01-11",
+  "t": "8h",
+  "cap": {
+   "pt": "Quer chegar ao verão de 2027 com a barriga mais definida? Mesmo quando cuida da alimentação e mantém uma rotina ativa, pode existir uma zona do abdómen que não apresenta o contorno que gostaria. Cada corpo retém por razões diferentes, por isso o protocolo é personalizado e desenhado após a avaliação. Agende a sua avaliação na Poliestética Faro e descubra o protocolo indicado para si."
+  },
+  "f": "Carrossel",
+  "s": [
+   "img/p-01-11-1.jpg",
+   "img/p-01-11-2.jpg",
+   "img/p-01-11-3.jpg",
+   "img/p-01-11-4.jpg",
+   "img/p-01-11-5.jpg"
+  ]
+ },
+ {
+  "d": "2027-01-13",
+  "t": "8h",
+  "cap": {
+   "pt": "As expressões fazem parte de si. Existem técnicas que ajudam a suavizar as linhas do rosto, respeitando o equilíbrio e a naturalidade de cada pessoa. Envie-nos mensagem e marque a sua avaliação médica na Poliestética Faro."
+  },
+  "f": "Reels",
+  "s": [],
+  "roteiro": {
+   "tit": "ROTEIRO PARA GRAVAR",
+   "fala": "Roteiro | As expressões fazem parte de si. As rugas marcadas não têm de ser uma preocupação.\n\nCena 1\nFaça uma coisa: levante as sobrancelhas e repare nas linhas que aparecem na sua testa. Agora relaxe o rosto. Elas desapareceram completamente?\nCena 2\nCom o passar dos anos, aquelas linhas que antes apareciam só quando sorríamos ou franzíamos a testa podem começar a ficar visíveis mesmo quando estamos com o rosto relaxado.\nCena 3\nE aqui surge uma dúvida muito comum: será que, para suavizar estas marcas, vou ter de deixar de fazer as minhas expressões naturais?\nCena 4\nA resposta está num tratamento bem planeado. Existem técnicas que podem ajudar a suavizar estas linhas, respeitando o equilíbrio do rosto. O objetivo é que continue a sorrir, a conversar e a expressar-se com naturalidade, mas com um aspeto mais suave.\nCena 5\nSe estas linhas já começaram a incomodá-la, este é o momento de perceber o que pode fazer por si. Envie-nos uma mensagem e marque a sua avaliação médica na Poliestética Faro!"
+  }
+ },
+ {
+  "d": "2027-01-15",
+  "t": "8h",
+  "cap": {
+   "pt": "Uma barriga real. Um objetivo claro: chegar confiante ao verão de 2027. Na Poliestética Faro trabalhamos a definição da barriga de forma personalizada, e a avaliação é o primeiro passo. Fale connosco pelo WhatsApp.\n\nResultados individuais. Protocolo definido após avaliação."
+  },
+  "f": "Reels",
+  "s": [
+   "img/p-01-15-capa.jpg"
+  ],
+  "v": "video/p-01-15.mp4"
+ },
+ {
+  "d": "2027-01-18",
+  "t": "8h",
+  "cap": {
+   "pt": "O contorno do rosto perdeu definição? As bochechas descem e a linha do queixo já não é a de antes: é uma das queixas mais faladas e das menos assumidas. O Dr. Ângelo avalia o seu caso e desenha o plano personalizado certo para o seu rosto, sem receitas iguais para todos. Envie-nos mensagem e marque a sua avaliação. Garanta a sua vaga em janeiro."
+  },
+  "f": "Carrossel",
+  "s": [
+   "img/p-01-18-1.jpg",
+   "img/p-01-18-2.jpg",
+   "img/p-01-18-3.jpg",
+   "img/p-01-18-4.jpg",
+   "img/p-01-18-5.jpg"
+  ]
+ },
+ {
+  "d": "2027-01-20",
+  "t": "8h",
+  "cap": {
+   "pt": "Chega ao fim do dia e sente que o corpo pesa? Existem cuidados manuais que podem ajudar a favorecer a circulação linfática e aliviar o inchaço relacionado com a retenção de líquidos. Reserve um momento para cuidar de si. Marque a sua avaliação na Poliestética Faro pelo WhatsApp."
+  },
+  "f": "Reels",
+  "s": [],
+  "roteiro": {
+   "tit": "ROTEIRO PARA GRAVAR",
+   "fala": "Roteiro | Chega ao fim do dia e sente que o corpo pesa?\n\nCena 1\nJá reparou que, em alguns dias, acorda a sentir-se bem, mas, quando chega à noite, as pernas estão pesadas e a barriga parece mais inchada?\nCena 2\nPassamos horas sentadas, muito tempo de pé, vivemos sempre a correr e, muitas vezes, só prestamos atenção ao nosso corpo quando o desconforto começa a incomodar.\nCena 3\nExistem cuidados manuais que podem ajudar a favorecer a circulação linfática e aliviar o inchaço relacionado com a retenção de líquidos. E não precisa de esperar até se sentir desconfortável para dedicar algum tempo ao seu bem-estar.\nCena 4\nImagine reservar um momento da sua semana para desligar da rotina, relaxar e cuidar do corpo. Porque sentir-se bem também passa por prestar atenção aos sinais que ele lhe dá.\nCena 5\nSe procura mais conforto e aquela sensação de leveza, entre em contacto com a Poliestética Faro pelo WhatsApp e marque a sua avaliação. O seu momento de cuidado pode começar agora!"
+  }
+ },
+ {
+  "d": "2027-01-22",
+  "t": "8h",
+  "cap": {
+   "pt": "Todos os anos, a mesma história: dietas que não aguentam e um corpo que não responde. Na Poliestética Faro, a sua barriga recebe um protocolo pensado para si. Agende a sua avaliação pelo WhatsApp. O verão de 2027 começa agora.\n\nResultados individuais. Protocolo definido após avaliação."
+  },
+  "f": "Reels",
+  "s": [
+   "img/p-01-22-capa.jpg"
+  ],
+  "v": "video/p-01-22.mp4"
+ },
+ {
+  "d": "2027-01-25",
+  "t": "8h",
+  "cap": {
+   "pt": "Sonha com uma barriga mais lisinha e definida? Comece agora a preparar-se para o verão de 2027. Na Poliestética Faro temos protocolos que ajudam a melhorar o contorno da barriga e a firmeza da pele. Comente FIRME e receba no direct a forma de marcar a sua avaliação."
+  },
+  "f": "Carrossel",
+  "s": [
+   "img/p-01-25-1.jpg",
+   "img/p-01-25-2.jpg",
+   "img/p-01-25-3.jpg",
+   "img/p-01-25-4.jpg",
+   "img/p-01-25-5.jpg"
+  ]
+ },
+ {
+  "d": "2027-01-27",
+  "t": "8h",
+  "cap": {
+   "pt": "E se o segredo não fosse fazer mais tratamentos, mas escolher os certos? Na Poliestética Faro começamos por avaliar o seu corpo e criamos um plano personalizado. Envie-nos mensagem pelo WhatsApp e agende a sua avaliação."
+  },
+  "f": "Reels",
+  "s": [],
+  "roteiro": {
+   "tit": "ROTEIRO PARA GRAVAR",
+   "fala": "Roteiro | E se o segredo não fosse fazer mais tratamentos, mas escolher os certos?\n\nCena 1\nJá experimentou vários tratamentos para o corpo, mas ficou com a sensação de que nenhum foi exatamente aquilo de que precisava?\nCena 2\nTalvez queira melhorar o contorno da cintura, cuidar daquela barriguinha que insiste em ficar ou suavizar o aspeto da celulite nas pernas. E, muitas vezes, estas preocupações aparecem todas ao mesmo tempo.\nCena 3\nMas aqui está o detalhe que faz a diferença: tratar a firmeza da pele não é a mesma coisa que trabalhar o volume de uma determinada zona. E aquilo que funciona para uma pessoa pode não ser o mais indicado para outra.\nCena 4\nÉ por isso que, na Poliestética Faro, começamos por avaliar o seu corpo. A partir daí, podemos combinar diferentes técnicas num plano personalizado, para trabalhar as zonas que deseja melhorar e acompanhar a sua evolução.\nCena 5\nO verão de 2027 está a aproximar-se. Em vez de continuar a experimentar tratamentos sem saber qual escolher, envie-nos uma mensagem pelo WhatsApp e agende a sua avaliação. Vamos descobrir o plano mais adequado para si!"
+  }
+ },
+ {
+  "d": "2027-01-29",
+  "t": "8h",
+  "cap": {
+   "pt": "Há um momento em que a roupa nos mostra aquilo de que queremos cuidar. Na Poliestética Faro cuidamos da sua barriga sem fórmulas iguais para toda a gente. Fale connosco pelo WhatsApp e agende a sua avaliação.\n\nResultados individuais. Protocolo definido após avaliação."
+  },
+  "f": "Reels",
+  "s": [
+   "img/p-01-29-capa.jpg"
+  ],
+  "v": "video/p-01-29.mp4"
+ }
+];
+/* Stories: nenhum previsto na LE de dez/2026 */
+const STORIES = [];
+/* Destaques fixos que já existem no perfil */
+const HIGHLIGHTS = [];
+/* Grade mostra só os conteúdos planejados (sem posts já publicados) */
+const PUBLISHED = [];
+
+const $ = id => document.getElementById(id);
+const pd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const dd = s => { const x = pd(s); return String(x.getDate()).padStart(2,"0") + "/" + String(x.getMonth()+1).padStart(2,"0"); };
+const pubTxt = p => `Publicação: ${WD[pd(p.d).getDay()]}, ${dd(p.d)} às ${p.t} (horário de Portugal)`;
+const isCar = p => p.s.length > 1 || /carrossel/i.test(p.f);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let month = LAST_SENT, tab = "posts";
+const mk = s => { const x = pd(s); return x.getFullYear()*100 + x.getMonth()+1; };
+const mlist = () => { const o=[]; for (let k=FIRST; k<=LAST_SHOWN; k = (k%100===12) ? (Math.floor(k/100)+1)*100+1 : k+1) o.push(k); return o; };
+const mname = k => MONTHS[k%100-1] + "/" + String(Math.floor(k/100)).slice(2);
+
+const ICAR = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h11a3 3 0 013 3v11h-2V6a1 1 0 00-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>';
+const IREEL = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const ILOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
+
+function renderMonths(){
+  $("months").innerHTML = mlist().map(n => {
+    const lock = n > LAST_SENT;
+    return `<button class="mbtn${n===month?" on":""}${lock?" lock":""}" data-m="${n}">${lock?ILOCK:""}${mname(n)}</button>`;
+  }).join("");
+  const on = $("months").querySelector(".on"); if (on){ const r=$("months"); r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth)/2; }
+}
+function visiblePosts(){ return POSTS.filter(p => mk(p.d) === month).sort((a,b) => pd(b.d) - pd(a.d)); }
+function render(){
+  renderMonths();
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
+  const feed = $("feed");
+  if (month > LAST_SENT){
+    $("nposts").textContent = "—"; $("hl").innerHTML = "";
+    feed.innerHTML = `<div class="empty">${ILOCK}<div><b>${mname(month)} ainda não liberado</b></div><div>O planejamento deste mês é enviado no dia 20 do mês anterior.</div></div>`;
+    return;
+  }
+  const vp = visiblePosts();
+  const pub = PUBLISHED.filter(p => mk(p.d) <= month);
+  $("nposts").textContent = "—";
+  const st = STORIES.filter(s => mk(s.d) === month);
+  $("hl").innerHTML = st.map(s => `<button class="hli" data-st="${STORIES.indexOf(s)}"><div class="ring"><div style="${s.telas[0]&&s.telas[0].img?`background-image:url(${B(s.telas[0].img)})`:""}"></div></div>${dd(s.d)}</button>`).join("")
+    + HIGHLIGHTS.map(([n,img]) => `<div class="hli fix"><div class="ring"><div style="background-image:url(${B(img)})"></div></div>${n}</div>`).join("");
+  const list = tab === "reels" ? vp.filter(p => /reels/i.test(p.f)) : vp;
+  const plist = tab === "reels" ? pub.filter(p => p.k === "reel") : pub;
+  if (!list.length && !plist.length){
+    feed.innerHTML = `<div class="empty">${tab==="reels" ? "Nenhum reels até este mês." : "Este mês não tem conteúdos nesta grade."}</div>`;
+    return;
+  }
+  let html = '<div class="grid">';
+  list.forEach(p => {
+    const i = POSTS.indexOf(p);
+    if (!p.s.length || !p.s[0]) html += `<button class="cell wip" data-p="${i}">${/reels/i.test(p.f)?IREEL+(p.wip||"Reels para gravar"):"Arte em produção"}<br>${dd(p.d)}</button>`;
+    else html += `<button class="cell" data-p="${i}"><img loading="lazy" src="${B(p.s[0])}" alt="Post de ${dd(p.d)}">${/reels/i.test(p.f)?IREEL:isCar(p)?ICAR:""}<span class="dt">${dd(p.d)}</span></button>`;
+  });
+  plist.forEach(p => {
+    html += `<button class="cell pub" data-pub="${PUBLISHED.indexOf(p)}"><img loading="lazy" src="${B(p.img)}" alt="Post publicado em ${dd(p.d)}">${p.k==="reel"?IREEL:p.k==="car"?ICAR:""}</button>`;
+  });
+  feed.innerHTML = html + "</div>";
+}
+function openPub(i){
+  const p = PUBLISHED[i];
+  $("track").innerHTML = `<div class="slide"><img src="${B(p.img)}" alt=""></div>`;
+  $("dots").innerHTML = "";
+  $("meta").innerHTML = `<span class="chip">Já publicado em ${dd(p.d)}</span><span class="chip">${p.k==="reel"?"Reels":p.k==="car"?"Carrossel":"Post único"}</span>`;
+  $("cap").textContent = "Post já publicado.";
+  idx = 0; $("ov").classList.add("on"); document.body.style.overflow = "hidden"; upd();
+}
+
+/* post modal */
+let cur = null, idx = 0, lang = "pt";
+function showRot(){
+  const r = cur.roteiro;
+  $("rot").innerHTML = r ? `<div class="rot"><h4>${r.tit||"ROTEIRO PARA GRAVAR"}</h4><div style="white-space:pre-wrap">${esc(r.fala)}</div></div>` : "";
+}
+function showCap(){
+  $("lang").innerHTML = "";
+  $("cap").lang = "pt-PT";
+  $("cap").innerHTML = `<b>poliesteticafaro</b> ${esc(cur.cap.pt)}`;
+}
+function openPost(i){
+  cur = POSTS[i]; idx = 0;
+  const sl = cur.s.length ? cur.s : [null];
+  $("track").innerHTML = cur.v ? `<div class="slide vid"><video controls playsinline webkit-playsinline preload="auto" poster="${B(cur.s[0])}" src="${cur.v}"></video><button class="pl" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>` : sl.map(id => id ? `<div class="slide"><img src="${B(id)}" alt=""></div>` : `<div class="slide wip">${/reels/i.test(cur.f)?(cur.wip||"Reels para gravar"):"Arte em produção"}</div>`).join("");
+  $("dots").innerHTML = sl.length > 1 ? sl.map((_,k) => `<i${k?"":' class="on"'}></i>`).join("") : "";
+  $("meta").innerHTML = `<span class="chip pub">${pubTxt(cur)}</span><span class="chip">${cur.f}${sl.length>1?` · ${sl.length} lâminas`:""}</span>`;
+  lang = "pt"; showCap(); showRot();
+  $("ov").classList.add("on"); document.body.style.overflow = "hidden";
+  $("track").scrollLeft = 0; upd();
+  const vd = $("track").querySelector("video");
+  if (vd){ const sl0 = vd.parentElement, bt = sl0.querySelector(".pl");
+    const go2 = () => { const r = vd.play(); if (r && r.catch) r.catch(() => { vd.controls = true; }); };
+    bt.addEventListener("click", e => { e.stopPropagation(); vd.muted = false; go2(); });
+    vd.addEventListener("play", () => sl0.classList.add("on"));
+    vd.addEventListener("ended", () => sl0.classList.remove("on"));
+  }
+}
+function upd(){
+  const n = $("track").children.length;
+  $("prev").hidden = idx <= 0; $("next").hidden = idx >= n-1;
+  $("cnt").textContent = `${idx+1}/${n}`; $("cnt").style.display = n > 1 ? "" : "none";
+  [...$("dots").children].forEach((d,k) => d.classList.toggle("on", k === idx));
+}
+function go(k){ const t = $("track"); idx = Math.max(0, Math.min(t.children.length-1, k)); t.scrollTo({left: idx * t.clientWidth, behavior:"smooth"}); upd(); }
+$("track").addEventListener("scroll", () => { const t = $("track"); const k = Math.round(t.scrollLeft / t.clientWidth); if (k !== idx){ idx = k; upd(); } }, {passive:true});
+$("prev").onclick = () => go(idx-1);
+$("next").onclick = () => go(idx+1);
+function closePost(){ document.querySelectorAll("#track video").forEach(v => v.pause()); $("ov").classList.remove("on"); document.body.style.overflow = ""; }
+$("close").onclick = closePost;
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) closePost(); });
+
+/* stories viewer */
+let sv = null, si = 0, tmr = null;
+function openStory(i){ sv = STORIES[i]; si = 0; $("sv").classList.add("on"); document.body.style.overflow = "hidden"; showStory(); }
+function showStory(){
+  clearTimeout(tmr);
+  const tl = sv.telas[si];
+  $("bars").innerHTML = sv.telas.map((_,k) => `<i><b style="width:${k<si?100:0}%"></b></i>`).join("");
+  $("svwhen").textContent = `· ${WD[pd(sv.d).getDay()]}, ${dd(sv.d)} às ${sv.t}`;
+  $("svimg").innerHTML = tl.img ? `<img src="${B(tl.img)}" alt="">` : `<div style="padding:24px;text-align:center;font-size:18px;font-weight:600">${tl.txt?esc(tl.txt):"Arte em produção"}</div>`;
+  const it = tl.interacao || (si === sv.telas.length-1 ? sv.interacao : "");
+  $("svint").hidden = !it; $("svint").textContent = it ? "Interação prevista: " + it : "";
+  const bar = $("bars").children[si].firstElementChild;
+  requestAnimationFrame(() => { bar.style.transition = "width 5s linear"; bar.style.width = "100%"; });
+  tmr = setTimeout(() => stNext(), 5000);
+}
+function stNext(){ if (si < sv.telas.length-1){ si++; showStory(); } else closeStory(); }
+function stPrev(){ if (si > 0){ si--; showStory(); } }
+function closeStory(){ clearTimeout(tmr); $("sv").classList.remove("on"); document.body.style.overflow = ""; }
+$("svn").onclick = stNext; $("svp").onclick = stPrev; $("svclose").onclick = closeStory;
+
+document.addEventListener("keydown", e => {
+  if ($("ov").classList.contains("on")){ if (e.key==="ArrowRight") go(idx+1); if (e.key==="ArrowLeft") go(idx-1); if (e.key==="Escape") closePost(); }
+  else if ($("sv").classList.contains("on")){ if (e.key==="ArrowRight") stNext(); if (e.key==="ArrowLeft") stPrev(); if (e.key==="Escape") closeStory(); }
+});
+document.addEventListener("click", e => {
+  const lg = e.target.closest(".lg"); if (lg){ lang = lg.dataset.l; showCap(); return; }
+  const m = e.target.closest(".mbtn"); if (m){ month = +m.dataset.m; render(); return; }
+  const t = e.target.closest(".tab"); if (t){ tab = t.dataset.tab; render(); return; }
+  const c = e.target.closest(".cell"); if (c){ if (c.dataset.pub !== undefined) openPub(+c.dataset.pub); else openPost(+c.dataset.p); return; }
+  const h = e.target.closest(".hli[data-st]"); if (h){ openStory(+h.dataset.st); }
+});
+render();
+
+</script>
+</body>
+</html>
